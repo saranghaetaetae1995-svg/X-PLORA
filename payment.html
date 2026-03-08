@@ -1,0 +1,326 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>X-Plore Payment</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Poppins', 'Segoe UI', sans-serif;
+      background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+      min-height: 100vh;
+      padding: 20px;
+      color: #333;
+    }
+    .goog-te-banner-frame.skiptranslate { display: none !important; }
+    body { top: 0 !important; }
+    .wrap { max-width: 950px; margin: 0 auto; }
+    .card {
+      background: #fff;
+      border-radius: 16px;
+      box-shadow: 0 12px 35px rgba(0,0,0,0.12);
+      overflow: hidden;
+    }
+    .head {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: #fff;
+      padding: 24px;
+      font-weight: 700;
+      font-size: 22px;
+    }
+    .content { padding: 24px; display: grid; gap: 20px; }
+    .summary {
+      background: #f8f9fb;
+      border: 1px solid #e3e6ef;
+      border-radius: 12px;
+      padding: 16px;
+      display: grid;
+      gap: 8px;
+      font-size: 14px;
+    }
+    .summary strong { color: #4b5fc9; }
+    .methods { display: flex; flex-wrap: wrap; gap: 12px; }
+    .method-btn {
+      border: 2px solid #d7dcf4;
+      background: #fff;
+      border-radius: 10px;
+      padding: 10px 14px;
+      cursor: pointer;
+      font-weight: 600;
+    }
+    .method-btn.active {
+      border-color: #667eea;
+      background: rgba(102,126,234,0.07);
+    }
+    .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .field { display: grid; gap: 8px; }
+    .field label { font-size: 13px; font-weight: 700; color: #555; }
+    .field input, .field select {
+      border: 2px solid #ddd;
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 14px;
+      width: 100%;
+    }
+    .field input:focus, .field select:focus {
+      border-color: #667eea;
+      outline: none;
+    }
+    .actions { display: flex; gap: 12px; flex-wrap: wrap; }
+    .btn {
+      border: none;
+      border-radius: 28px;
+      padding: 12px 20px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn.primary {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: #fff;
+    }
+    .btn.ghost {
+      background: #e8ebf7;
+      color: #445;
+    }
+    .note {
+      font-size: 12px;
+      color: #666;
+      background: #f0f3ff;
+      border: 1px dashed #b9c4ff;
+      border-radius: 10px;
+      padding: 10px 12px;
+    }
+    @media (max-width: 760px) {
+      .grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div id="google_translate_element_payment" style="display:none;"></div>
+  <div class="wrap">
+    <div class="card">
+      <div class="head">Secure Payment Checkout</div>
+      <div class="content">
+        <div id="bookingSummary" class="summary"></div>
+
+        <div class="methods">
+          <button class="method-btn active" data-method="card">Card</button>
+          <button class="method-btn" data-method="upi">UPI</button>
+          <button class="method-btn" data-method="wallet">Wallet</button>
+        </div>
+
+        <div id="cardSection">
+          <div class="grid">
+            <div class="field">
+              <label>Card Number (max 16 digits)</label>
+              <input id="cardNumber" type="text" placeholder="1234567890123456" maxlength="16" />
+            </div>
+            <div class="field">
+              <label>Name On Card</label>
+              <input id="cardName" type="text" placeholder="Card holder name" />
+            </div>
+            <div class="field">
+              <label>Expiry Month</label>
+              <select id="expMonth"></select>
+            </div>
+            <div class="field">
+              <label>Expiry Year (max 2030)</label>
+              <select id="expYear"></select>
+            </div>
+            <div class="field">
+              <label>CVV</label>
+              <input id="cvv" type="text" placeholder="123" maxlength="4" />
+            </div>
+          </div>
+        </div>
+
+        <div id="upiSection" style="display:none;">
+          <div class="field">
+            <label>UPI ID</label>
+            <input id="upiId" type="text" placeholder="name@bank" />
+          </div>
+        </div>
+
+        <div id="walletSection" style="display:none;">
+          <div class="field">
+            <label>Reference ID</label>
+            <input id="walletRef" type="text" placeholder="Any reference id" />
+          </div>
+        </div>
+
+        <div class="note">
+          Validation rules: card digits only with max length 16, and expiry cannot exceed December 2030.
+        </div>
+
+        <div class="actions">
+          <button id="payNow" class="btn primary">Pay Now</button>
+          <button id="backBtn" class="btn ghost">Back To Booking</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const STORAGE_KEYS = {
+      pendingBooking: "xplore_pending_booking",
+      paymentSuccess: "xplore_payment_success",
+      currentUser: "xplore_current_user",
+      language: "xplore_language"
+    };
+
+    function getDiscountPercent(points) {
+      if (points >= 2200) return 20;
+      if (points >= 1800) return 18;
+      if (points >= 1500) return 15;
+      if (points >= 1200) return 12;
+      if (points >= 1000) return 10;
+      if (points >= 800) return 8;
+      if (points >= 600) return 5;
+      return 0;
+    }
+
+    const bookingRaw = localStorage.getItem(STORAGE_KEYS.pendingBooking);
+    if (!bookingRaw) {
+      alert("No booking found. Redirecting to main page.");
+      window.location.href = "complete.html";
+    }
+
+    const booking = JSON.parse(bookingRaw || "{}");
+    const currentUser = JSON.parse(localStorage.getItem(STORAGE_KEYS.currentUser) || "null");
+    const userPoints = Number(booking.currentPoints || currentUser?.points || 0);
+    const baseAmount = Number(booking.package?.price || 0);
+    const discountPercent = Number(booking.discountPercent ?? getDiscountPercent(userPoints));
+    const discountAmount = Math.round((baseAmount * discountPercent) / 100);
+    const finalAmount = Math.max(0, baseAmount - discountAmount);
+
+    const summary = document.getElementById("bookingSummary");
+    summary.innerHTML = `
+      <div><strong>Destination:</strong> ${booking.placeName || "-"}</div>
+      <div><strong>City:</strong> ${booking.placeCity || "-"}</div>
+      <div><strong>Guest:</strong> ${booking.guestName || "-"}</div>
+      <div><strong>Email:</strong> ${booking.guestEmail || "-"}</div>
+      <div><strong>Package:</strong> ${booking.package?.name || "-"}</div>
+      <div><strong>Points:</strong> ${userPoints}</div>
+      <div><strong>Discount:</strong> ${discountPercent}%</div>
+      <div><strong>Discount Amount:</strong> 💸 ₹${discountAmount.toLocaleString()}</div>
+      <div><strong>Final Payable:</strong> 💰 ₹${finalAmount.toLocaleString()}</div>
+    `;
+
+    const expMonth = document.getElementById("expMonth");
+    const expYear = document.getElementById("expYear");
+    for (let m = 1; m <= 12; m++) {
+      const val = String(m).padStart(2, "0");
+      expMonth.innerHTML += `<option value="${val}">${val}</option>`;
+    }
+    const currentYear = new Date().getFullYear();
+    for (let y = currentYear; y <= 2030; y++) {
+      expYear.innerHTML += `<option value="${y}">${y}</option>`;
+    }
+
+    const cardNumber = document.getElementById("cardNumber");
+    const cvv = document.getElementById("cvv");
+    cardNumber.addEventListener("input", () => {
+      cardNumber.value = cardNumber.value.replace(/\D/g, "").slice(0, 16);
+    });
+    cvv.addEventListener("input", () => {
+      cvv.value = cvv.value.replace(/\D/g, "").slice(0, 4);
+    });
+
+    let currentMethod = "card";
+    const sections = {
+      card: document.getElementById("cardSection"),
+      upi: document.getElementById("upiSection"),
+      wallet: document.getElementById("walletSection")
+    };
+
+    document.querySelectorAll(".method-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        currentMethod = btn.dataset.method;
+        document.querySelectorAll(".method-btn").forEach(x => x.classList.remove("active"));
+        btn.classList.add("active");
+        Object.keys(sections).forEach(key => {
+          sections[key].style.display = key === currentMethod ? "block" : "none";
+        });
+      });
+    });
+
+    function validatePayment() {
+      if (currentMethod === "card") {
+        const year = Number(expYear.value);
+        const month = Number(expMonth.value);
+        if (!cardNumber.value || cardNumber.value.length < 12) return "Enter a valid card number.";
+        if (!document.getElementById("cardName").value.trim()) return "Enter card holder name.";
+        if (!year || year > 2030) return "Expiry year cannot exceed 2030.";
+        if (year === 2030 && month > 12) return "Expiry cannot exceed December 2030.";
+        if (!cvv.value || cvv.value.length < 3) return "Enter valid CVV.";
+      }
+      if (currentMethod === "upi") {
+        if (!document.getElementById("upiId").value.trim()) return "Enter UPI ID.";
+      }
+      if (currentMethod === "wallet") {
+        if (!document.getElementById("walletRef").value.trim()) return "Enter reference ID.";
+      }
+      return "";
+    }
+
+    document.getElementById("payNow").addEventListener("click", () => {
+      const err = validatePayment();
+      if (err) {
+        alert(err);
+        return;
+      }
+
+      const successData = {
+        placeId: booking.placeId || `${booking.placeName}::${booking.placeCity}`,
+        placeName: booking.placeName,
+        placeCity: booking.placeCity,
+        guestName: booking.guestName,
+        guestEmail: booking.guestEmail,
+        packageName: booking.package?.name || "",
+        amount: baseAmount,
+        discountPercent,
+        discountAmount,
+        finalAmount,
+        company: booking.package?.company || "",
+        details: booking.package?.details || "",
+        days: booking.package?.days || 0,
+        nights: booking.package?.nights || 0,
+        paymentMethod: currentMethod.toUpperCase(),
+        transactionId: `XPL-${Math.random().toString(36).slice(2, 10).toUpperCase()}`,
+        pointsEarned: 50,
+        userEmail: booking.userEmail || ""
+      };
+
+      localStorage.setItem(STORAGE_KEYS.paymentSuccess, JSON.stringify(successData));
+      localStorage.removeItem(STORAGE_KEYS.pendingBooking);
+      window.location.href = "complete.html";
+    });
+
+    document.getElementById("backBtn").addEventListener("click", () => {
+      window.location.href = "complete.html";
+    });
+
+    window.googleTranslateElementInit = function () {
+      new google.translate.TranslateElement(
+        {
+          pageLanguage: "en",
+          autoDisplay: false,
+          includedLanguages: "en,hi,bn,te,mr,ta,gu,kn,ml,pa"
+        },
+        "google_translate_element_payment"
+      );
+
+      const lang = localStorage.getItem(STORAGE_KEYS.language) || "en";
+      setTimeout(() => {
+        const combo = document.querySelector(".goog-te-combo");
+        if (combo) {
+          combo.value = lang === "en" ? "" : lang;
+          combo.dispatchEvent(new Event("change"));
+        }
+      }, 700);
+    };
+  </script>
+  <script src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
+</body>
+</html>

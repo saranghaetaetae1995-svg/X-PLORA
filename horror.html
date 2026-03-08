@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Haunted Places - X-Plore India</title>
+  <link rel="icon" href="fly.ico" type="image/x-icon">
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
+  <script src="feature-complete.js" defer></script>
+</head>
+<body>
+  <!-- header same as other pages -->
+  <header class="header" data-header>
+    <div class="overlay" data-overlay></div>
+    <div class="header-top">
+      <div class="container">
+        <a href="tel:+917569744869" class="helpline-box">
+          <div class="icon-box"></div>
+          <div class="wrapper">
+            <p class="helpline-title">For Further Inquires :</p>
+            <p class="helpline-number">+91 7569744869</p>
+          </div>
+        </a>
+        <a href="index.html" class="logo horror-brand" style="margin-top: -6px;">
+          <img src="images/logo.png" alt="X-PLORA logo" class="horror-brand-logo">
+          <span class="horror-brand-text">X-PLORA INDIA</span>
+        </a>
+        <div class="header-btn-group">
+          <button class="search-btn" aria-label="Search"></button>
+          <button class="nav-open-btn" aria-label="Open Menu" data-nav-open-btn></button>
+        </div>
+      </div>
+    </div>
+    <div class="header-bottom">
+      <div class="container">
+        <ul class="social-list">
+          <li><a href="#" class="social-link" onclick="changeBackgroundImage('m.jpeg')"></a></li>
+          <li><a href="#" class="social-link" onclick="changeBackgroundImage('j.jpeg')"></a></li>
+          <li><a href="#" class="social-link" onclick="changeBackgroundImage('k.jpeg')"></a></li>
+        </ul>
+        <nav class="navbar" data-navbar>
+          <div class="navbar-top">
+            <a href="#" class="logo">
+              <img decoding="async" src="./assets/images/logo-blue.svg" alt="Tourly logo">
+            </a>
+            <button class="nav-close-btn" aria-label="Close Menu" data-nav-close-btn></button>
+          </div>
+          <ul class="navbar-list">
+            <li><a href="index.html" class="navbar-link">home</a></li>
+            <li><a href="index.html#destination" class="navbar-link">destination</a></li>
+            <li><a href="index.html#categories" class="navbar-link">categories</a></li>
+            <li><a href="index.html#recommended" class="navbar-link">recommendations</a></li>
+            <li><a href="horror.html" class="navbar-link">horror</a></li>
+          </ul>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <!-- main content -->
+  <main>
+    <section class="horror-section shiny-dark" id="horror">
+      <div class="container">
+        <div style="display:flex;justify-content:space-between;align-items:center;">
+          <div>
+            <p class="section-subtitle">Terrifying Spots</p>
+            <h2 class="h2 section-title">Haunted &amp; Abandoned</h2>
+          </div>
+          <button id="haunted-toggle" class="btn btn-secondary">Back to Home</button>
+        </div>
+        <div class="search-box">
+          <input type="text" id="search-input" placeholder="Search for a destination or landmark..." />
+        </div>
+
+        <section class="spin-wheel-section" id="spin-wheel-section">
+          <h3 class="h3">Spin The Horror Wheel</h3>
+          <p class="section-text">Choose a city first. Spin works only when that city has horror places.</p>
+          <div class="spin-controls">
+            <select id="horror-city-select">
+              <option value="">Select city</option>
+            </select>
+            <button id="spin-wheel-btn" class="btn btn-primary" disabled>Spin Wheel</button>
+          </div>
+          <div class="wheel-stage">
+            <div class="wheel-pointer"></div>
+            <div id="horror-wheel" class="horror-wheel">
+              <span class="wheel-empty-label">Select a city to activate</span>
+            </div>
+          </div>
+          <p id="spin-result" class="spin-result"></p>
+        </section>
+
+        <ul class="horror-list">
+          <!-- populated by script using populateHorrorPage -->
+        </ul>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

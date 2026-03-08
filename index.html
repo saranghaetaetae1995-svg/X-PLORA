@@ -1,0 +1,2566 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>X-PLORA - Premium Travel Booking</title>
+  <link rel="icon" href="fly.ico" type="image/x-icon">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Poppins', 'Segoe UI', sans-serif;
+      background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+      min-height: 100vh;
+    }
+
+    /* ANIMATIONS */
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes slideIn {
+      from {
+        transform: translateX(-100%);
+        opacity: 0;
+      }
+      to {
+        transform: translateX(0);
+        opacity: 1;
+      }
+    }
+
+    @keyframes glowPulse {
+      0%, 100% {
+        box-shadow: 0 0 20px rgba(255, 20, 147, 0.4);
+      }
+      50% {
+        box-shadow: 0 0 40px rgba(255, 20, 147, 0.8);
+      }
+    }
+
+    @keyframes shimmer {
+      0% {
+        transform: translateX(-100%);
+      }
+      100% {
+        transform: translateX(100%);
+      }
+    }
+
+    /* NAVBAR */
+    .navbar {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      box-shadow: 0 8px 32px rgba(102, 126, 234, 0.3);
+      padding: 16px 0;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      animation: slideIn 0.6s ease-out;
+    }
+
+    .navbar-brand {
+      font-size: 26px;
+      font-weight: 800;
+      color: white !important;
+      letter-spacing: 1px;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    .navbar .container-main {
+      padding-left: 36px;
+      padding-right: 24px;
+    }
+
+    .navbar-brand-logo {
+      width: 66px;
+      height: 66px;
+      object-fit: contain;
+      flex-shrink: 0;
+      display: block;
+    }
+
+    .navbar-brand-text {
+      line-height: 1;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 25px;
+      align-items: center;
+    }
+
+    .nav-link {
+      color: white;
+      text-decoration: none;
+      font-weight: 600;
+      padding: 8px 16px;
+      border-radius: 25px;
+      transition: all 0.3s;
+      position: relative;
+    }
+
+    .nav-link:hover {
+      background: rgba(255, 255, 255, 0.2);
+      transform: translateY(-2px);
+    }
+
+    .nav-link.horror {
+      background: rgba(255, 20, 147, 0.3);
+      border: 2px solid #ff1493;
+    }
+
+    .nav-link.horror:hover {
+      background: #ff1493;
+      box-shadow: 0 0 20px rgba(255, 20, 147, 0.6);
+    }
+
+    .nav-link.active {
+      background: #ff1493;
+    }
+
+    .search-input {
+      width: 320px;
+      border: none;
+      padding: 12px 20px;
+      border-radius: 25px;
+      font-size: 14px;
+      background: rgba(255, 255, 255, 0.95);
+      transition: all 0.3s;
+    }
+
+    .search-input:focus {
+      outline: none;
+      background: white;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+      transform: scale(1.05);
+    }
+
+    /* HERO SECTION */
+    .hero-section {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+      padding: 100px 20px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-section::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: radial-gradient(circle at 20% 50%, rgba(255, 255, 255, 0.1), transparent),
+                  radial-gradient(circle at 80% 80%, rgba(255, 255, 255, 0.1), transparent);
+      animation: shimmer 3s infinite;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 1;
+      animation: fadeInUp 0.8s ease-out;
+    }
+
+    .hero-title {
+      font-size: 52px;
+      font-weight: 900;
+      margin-bottom: 15px;
+      text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.2);
+    }
+
+    .hero-subtitle {
+      font-size: 22px;
+      opacity: 0.95;
+      margin-bottom: 30px;
+      font-weight: 300;
+    }
+
+    /* FILTER SECTION */
+    .filter-section {
+      background: white;
+      padding: 30px;
+      border-radius: 15px;
+      margin: -40px 20px 40px;
+      position: relative;
+      z-index: 10;
+      box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+      animation: fadeInUp 0.8s ease-out 0.2s backwards;
+    }
+
+    .filter-title {
+      font-size: 18px;
+      font-weight: 700;
+      color: #333;
+      margin-bottom: 15px;
+    }
+
+    .category-btn {
+      border: 2px solid #ddd;
+      background: white;
+      color: #666;
+      padding: 10px 20px;
+      margin: 8px;
+      border-radius: 30px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s;
+      font-size: 14px;
+    }
+
+    .category-btn:hover {
+      border-color: #667eea;
+      transform: scale(1.08);
+    }
+
+    .category-btn.active {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+      border-color: #667eea;
+      box-shadow: 0 6px 20px rgba(102, 126, 234, 0.4);
+    }
+
+    /* HORROR MODE */
+    body.horror-mode {
+      background: linear-gradient(135deg, #1a0000 0%, #330000 100%);
+    }
+
+    body.horror-mode .navbar {
+      background: linear-gradient(135deg, #2d0000 0%, #660000 100%);
+      box-shadow: 0 0 30px rgba(255, 20, 147, 0.5);
+    }
+
+    body.horror-mode .hero-section {
+      background: linear-gradient(135deg, #1a0000 0%, #400000 100%);
+    }
+
+    body.horror-mode .filter-section {
+      background: rgba(255, 255, 255, 0.05);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 20, 147, 0.3);
+    }
+
+    body.horror-mode .category-btn {
+      border-color: rgba(255, 20, 147, 0.4);
+      color: rgba(255, 255, 255, 0.8);
+      background: rgba(0, 0, 0, 0.3);
+    }
+
+    body.horror-mode .category-btn:hover {
+      border-color: #ff1493;
+    }
+
+    body.horror-mode .category-btn.active {
+      background: linear-gradient(135deg, #ff1493 0%, #ff69b4 100%);
+      color: white;
+      box-shadow: 0 0 25px rgba(255, 20, 147, 0.7), inset 0 0 15px rgba(0, 0, 0, 0.3);
+      animation: glowPulse 2s infinite;
+    }
+
+    /* CONTAINER */
+    .container-main {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 20px;
+    }
+
+    /* PLACE CARDS GRID */
+    .grid-layout {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 30px;
+      margin: 30px 0;
+      animation: fadeInUp 1s ease-out 0.4s backwards;
+    }
+
+    .place-card {
+      background: white;
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
+      transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      cursor: pointer;
+      position: relative;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+    }
+
+    body.horror-mode .place-card {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 20, 147, 0.3);
+      backdrop-filter: blur(10px);
+      box-shadow: 0 8px 32px rgba(255, 20, 147, 0.2);
+    }
+
+    .place-card:hover {
+      transform: translateY(-15px);
+      box-shadow: 0 15px 50px rgba(102, 126, 234, 0.25);
+    }
+
+    body.horror-mode .place-card:hover {
+      transform: translateY(-15px) rotateZ(-1deg);
+      box-shadow: 0 15px 50px rgba(255, 20, 147, 0.35);
+      animation: glowPulse 1.5s infinite;
+    }
+
+    .card-image {
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+      position: relative;
+      transition: transform 0.4s;
+    }
+
+    .place-card:hover .card-image {
+      transform: scale(1.1);
+    }
+
+    .card-badge {
+      position: absolute;
+      top: 15px;
+      right: 15px;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+      padding: 8px 16px;
+      border-radius: 25px;
+      font-weight: 700;
+      font-size: 13px;
+      box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);
+    }
+
+    body.horror-mode .card-badge {
+      background: linear-gradient(135deg, #ff1493 0%, #ff69b4 100%);
+      box-shadow: 0 4px 15px rgba(255, 20, 147, 0.4);
+    }
+
+    .card-body {
+      padding: 22px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .card-title {
+      font-size: 20px;
+      font-weight: 800;
+      margin-bottom: 8px;
+      color: #333;
+    }
+
+    body.horror-mode .card-title {
+      color: #ff1493;
+      text-shadow: 0 0 10px rgba(255, 20, 147, 0.5);
+    }
+
+    .card-location {
+      color: #888;
+      font-size: 13px;
+      margin-bottom: 12px;
+      font-weight: 500;
+    }
+
+    body.horror-mode .card-location {
+      color: rgba(255, 255, 255, 0.7);
+    }
+
+    .card-rating {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 13px;
+      font-weight: 600;
+      color: #667eea;
+    }
+
+    body.horror-mode .card-rating {
+      color: #ff1493;
+    }
+
+    .rating-stars {
+      color: #ffa500;
+      letter-spacing: 2px;
+    }
+
+    /* MODAL */
+    .modal-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(0, 0, 0, 0.7);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      z-index: 2000;
+      backdrop-filter: blur(5px);
+      animation: fadeInUp 0.4s ease-out;
+    }
+
+    .modal-content {
+      background: white;
+      border-radius: 20px;
+      max-width: 1100px;
+      width: 95%;
+      max-height: 95vh;
+      overflow-y: auto;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+      animation: fadeInUp 0.5s ease-out;
+    }
+
+    body.horror-mode .modal-content {
+      background: linear-gradient(135deg, rgba(26, 0, 0, 0.95), rgba(51, 0, 0, 0.95));
+      border: 2px solid #ff1493;
+      box-shadow: 0 0 40px rgba(255, 20, 147, 0.5);
+    }
+
+    .modal-header {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+      padding: 30px;
+      border-radius: 20px 20px 0 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    body.horror-mode .modal-header {
+      background: linear-gradient(135deg, #2d0000 0%, #660000 100%);
+      box-shadow: 0 0 20px rgba(255, 20, 147, 0.4) inset;
+    }
+
+    .modal-close {
+      background: none;
+      border: none;
+      color: white;
+      font-size: 28px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .modal-close:hover {
+      transform: rotate(90deg);
+    }
+
+    .modal-body {
+      padding: 40px 50px;
+    }
+
+    .detail-image {
+      width: 100%;
+      height: 400px;
+      object-fit: cover;
+      border-radius: 12px;
+      margin-bottom: 30px;
+    }
+
+    .detail-title {
+      font-size: 42px;
+      font-weight: 900;
+      color: #333;
+      margin-bottom: 15px;
+      letter-spacing: 0.5px;
+    }
+
+    body.horror-mode .detail-title {
+      color: #ff1493;
+      text-shadow: 0 0 15px rgba(255, 20, 147, 0.6);
+    }
+
+    .detail-rating {
+      font-size: 16px;
+      font-weight: 700;
+      color: #667eea;
+      margin-bottom: 20px;
+    }
+
+    body.horror-mode .detail-rating {
+      color: #ff69b4;
+    }
+
+    .detail-description {
+      font-size: 16px;
+      line-height: 1.8;
+      color: #555;
+      margin-bottom: 30px;
+    }
+
+    body.horror-mode .detail-description {
+      color: rgba(255, 255, 255, 0.8);
+    }
+
+    /* BUTTONS */
+    .btn-book {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+      border: none;
+      padding: 14px 32px;
+      border-radius: 28px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.3s;
+      font-size: 15px;
+      box-shadow: 0 6px 20px rgba(102, 126, 234, 0.3);
+    }
+
+    body.horror-mode .btn-book {
+      background: linear-gradient(135deg, #ff1493 0%, #ff69b4 100%);
+      box-shadow: 0 6px 20px rgba(255, 20, 147, 0.4);
+    }
+
+    .btn-book:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 30px rgba(102, 126, 234, 0.4);
+    }
+
+    body.horror-mode .btn-book:hover {
+      box-shadow: 0 0 25px rgba(255, 20, 147, 0.6);
+      animation: glowPulse 1s infinite;
+    }
+
+    /* FORM */
+    .booking-form {
+      background: #f8f9fb;
+      padding: 25px;
+      border-radius: 12px;
+      margin-top: 25px;
+    }
+
+    body.horror-mode .booking-form {
+      background: rgba(0, 0, 0, 0.3);
+      border: 1px solid rgba(255, 20, 147, 0.3);
+    }
+
+    .form-group {
+      margin-bottom: 18px;
+    }
+
+    .form-label {
+      font-weight: 700;
+      color: #333;
+      margin-bottom: 8px;
+      display: block;
+      font-size: 14px;
+    }
+
+    body.horror-mode .form-label {
+      color: #ff1493;
+    }
+
+    .form-control {
+      width: 100%;
+      border: 2px solid #ddd;
+      border-radius: 10px;
+      padding: 12px 16px;
+      font-size: 14px;
+      transition: all 0.3s;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    .form-control:focus {
+      outline: none;
+      border-color: #667eea;
+      box-shadow: 0 0 0 4px rgba(102, 126, 234, 0.1);
+      transform: scale(1.01);
+    }
+
+    body.horror-mode .form-control {
+      background: rgba(0, 0, 0, 0.3);
+      border-color: #ff1493;
+      color: white;
+    }
+
+    body.horror-mode .form-control::placeholder {
+      color: rgba(255, 255, 255, 0.5);
+    }
+
+    /* RECEIPT */
+    .receipt-container {
+      background: white;
+      border-radius: 16px;
+      padding: 35px;
+      margin-top: 25px;
+      box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+      animation: fadeInUp 0.6s ease-out;
+    }
+
+    body.horror-mode .receipt-container {
+      background: linear-gradient(135deg, rgba(26, 0, 0, 0.8), rgba(51, 0, 0, 0.8));
+      border: 2px solid #ff1493;
+      box-shadow: 0 0 30px rgba(255, 20, 147, 0.4);
+    }
+
+    .receipt-header {
+      text-align: center;
+      margin-bottom: 30px;
+      border-bottom: 3px solid #667eea;
+      padding-bottom: 20px;
+    }
+
+    body.horror-mode .receipt-header {
+      border-bottom-color: #ff1493;
+    }
+
+    .receipt-success {
+      font-size: 18px;
+      font-weight: 900;
+      color: #28a745;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    body.horror-mode .receipt-success {
+      color: #ff1493;
+    }
+
+    .receipt-title {
+      font-size: 28px;
+      font-weight: 900;
+      color: #333;
+    }
+
+    body.horror-mode .receipt-title {
+      color: #ff1493;
+      text-shadow: 0 0 10px rgba(255, 20, 147, 0.5);
+    }
+
+    .receipt-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+      margin-bottom: 25px;
+    }
+
+    .receipt-item {
+      background: #f8f9fb;
+      padding: 16px;
+      border-radius: 10px;
+      border-left: 4px solid #667eea;
+    }
+
+    body.horror-mode .receipt-item {
+      background: rgba(255, 20, 147, 0.1);
+      border-left-color: #ff1493;
+    }
+
+    .receipt-label {
+      font-size: 12px;
+      font-weight: 700;
+      color: #999;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    body.horror-mode .receipt-label {
+      color: #ff69b4;
+    }
+
+    .receipt-value {
+      font-size: 16px;
+      font-weight: 700;
+      color: #333;
+      margin-top: 6px;
+    }
+
+    body.horror-mode .receipt-value {
+      color: white;
+    }
+
+    .receipt-total {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+      padding: 25px;
+      border-radius: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 20px;
+      font-weight: 900;
+      margin-bottom: 20px;
+    }
+
+    body.horror-mode .receipt-total {
+      background: linear-gradient(135deg, #ff1493 0%, #ff69b4 100%);
+      box-shadow: 0 0 25px rgba(255, 20, 147, 0.5);
+    }
+
+    .btn-print {
+      width: 100%;
+      background: #28a745;
+      color: white;
+      border: none;
+      padding: 14px;
+      border-radius: 10px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.3s;
+      font-size: 15px;
+    }
+
+    .btn-print:hover {
+      background: #218838;
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(40, 167, 69, 0.3);
+    }
+
+    /* REVIEWS */
+    .reviews-section {
+      margin-top: 30px;
+      padding: 25px;
+      background: #f8f9fb;
+      border-radius: 12px;
+    }
+
+    body.horror-mode .reviews-section {
+      background: rgba(255, 20, 147, 0.05);
+      border: 1px solid rgba(255, 20, 147, 0.2);
+    }
+
+    .reviews-title {
+      font-size: 18px;
+      font-weight: 800;
+      margin-bottom: 18px;
+      color: #333;
+    }
+
+    body.horror-mode .reviews-title {
+      color: #ff1493;
+    }
+
+    .review-item {
+      background: white;
+      padding: 16px;
+      border-radius: 10px;
+      margin-bottom: 12px;
+      border-left: 4px solid #ffa500;
+    }
+
+    body.horror-mode .review-item {
+      background: rgba(0, 0, 0, 0.3);
+      border-left-color: #ff1493;
+    }
+
+    .review-user {
+      font-weight: 700;
+      color: #333;
+      font-size: 14px;
+    }
+
+    body.horror-mode .review-user {
+      color: #ff1493;
+    }
+
+    .review-stars {
+      color: #ffa500;
+      font-size: 12px;
+      margin: 6px 0;
+    }
+
+    .review-comment {
+      color: #666;
+      font-size: 13px;
+      margin-top: 8px;
+      font-style: italic;
+    }
+
+    body.horror-mode .review-comment {
+      color: rgba(255, 255, 255, 0.7);
+    }
+
+    .no-results {
+      text-align: center;
+      padding: 80px 20px;
+      font-size: 18px;
+      color: #999;
+      grid-column: 1 / -1;
+    }
+
+    body.horror-mode .no-results {
+      color: #ff1493;
+    }
+
+    /* TRAVEL PACKAGES */
+    .packages-section {
+      background: linear-gradient(135deg, #f8f9fb 0%, #e8eef5 100%);
+      padding: 30px;
+      border-radius: 15px;
+      margin-bottom: 25px;
+    }
+
+    body.horror-mode .packages-section {
+      background: rgba(255, 20, 147, 0.05);
+      border: 1px solid rgba(255, 20, 147, 0.2);
+    }
+
+    .packages-title {
+      font-size: 22px;
+      font-weight: 800;
+      margin-bottom: 20px;
+      color: #333;
+    }
+
+    body.horror-mode .packages-title {
+      color: #ff1493;
+    }
+
+    .packages-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 20px;
+    }
+
+    .package-card {
+      background: white;
+      border: 2px solid #ddd;
+      border-radius: 12px;
+      padding: 20px;
+      cursor: pointer;
+      transition: all 0.3s;
+      position: relative;
+    }
+
+    .package-card:hover {
+      border-color: #667eea;
+      box-shadow: 0 8px 25px rgba(102, 126, 234, 0.2);
+      transform: translateY(-5px);
+    }
+
+    .package-card.selected {
+      border-color: #667eea;
+      background: rgba(102, 126, 234, 0.05);
+      box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.2);
+    }
+
+    body.horror-mode .package-card {
+      background: rgba(0, 0, 0, 0.2);
+      border-color: rgba(255, 20, 147, 0.4);
+    }
+
+    body.horror-mode .package-card:hover {
+      border-color: #ff1493;
+      box-shadow: 0 8px 25px rgba(255, 20, 147, 0.3);
+    }
+
+    body.horror-mode .package-card.selected {
+      border-color: #ff1493;
+      background: rgba(255, 20, 147, 0.1);
+      box-shadow: 0 0 0 3px rgba(255, 20, 147, 0.2);
+    }
+
+    .package-badge {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      background: #667eea;
+      color: white;
+      padding: 4px 10px;
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    body.horror-mode .package-badge {
+      background: #ff1493;
+    }
+
+    .package-name {
+      font-size: 16px;
+      font-weight: 800;
+      color: #333;
+      margin-bottom: 8px;
+    }
+
+    body.horror-mode .package-name {
+      color: #ff1493;
+    }
+
+    .package-company {
+      font-size: 13px;
+      color: #888;
+      margin-bottom: 10px;
+      font-weight: 600;
+    }
+
+    body.horror-mode .package-company {
+      color: rgba(255, 255, 255, 0.7);
+    }
+
+    .package-duration {
+      font-size: 12px;
+      color: #667eea;
+      margin-bottom: 12px;
+      font-weight: 700;
+      background: #f0f4ff;
+      padding: 6px 10px;
+      border-radius: 6px;
+      display: inline-block;
+    }
+
+    body.horror-mode .package-duration {
+      color: #ff1493;
+      background: rgba(255, 20, 147, 0.15);
+    }
+
+    .package-details {
+      font-size: 13px;
+      color: #666;
+      line-height: 1.6;
+      margin-bottom: 12px;
+    }
+
+    body.horror-mode .package-details {
+      color: rgba(255, 255, 255, 0.7);
+    }
+
+    .package-price {
+      font-size: 20px;
+      font-weight: 900;
+      color: #667eea;
+    }
+
+    body.horror-mode .package-price {
+      color: #ff1493;
+    }
+
+    /* CARD LOGOS */
+    .card-input-wrapper {
+      position: relative;
+    }
+
+    .card-logos {
+      position: absolute;
+      right: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      display: flex;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .card-logo {
+      width: 32px;
+      height: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      font-weight: 800;
+      border-radius: 4px;
+      opacity: 0.3;
+    }
+
+    .card-logo.visa {
+      background: #1434CB;
+      color: white;
+    }
+
+    .card-logo.mastercard {
+      background: #EB001B;
+      color: white;
+    }
+
+    .card-logo.rupay {
+      background: #113B8C;
+      color: white;
+    }
+
+    .card-logo.active {
+      opacity: 1;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+    }
+
+    /* PRINT STYLES */
+    @media print {
+      body {
+        background: white;
+      }
+
+      .modal-overlay {
+        background: transparent;
+      }
+
+      .modal-content {
+        box-shadow: none;
+        max-height: none;
+      }
+
+      .modal-header,
+      .modal-close,
+      .btn-book,
+      .btn-print,
+      .reviews-section {
+        display: none;
+      }
+
+      .receipt-container {
+        box-shadow: none;
+        border: 1px solid #ddd;
+        background: white !important;
+      }
+
+      body.horror-mode .receipt-container {
+        background: white !important;
+        border: 1px solid #333;
+      }
+
+      body.horror-mode .receipt-title,
+      body.horror-mode .receipt-label,
+      body.horror-mode .receipt-value,
+      body.horror-mode .receipt-success {
+        color: #333 !important;
+        text-shadow: none !important;
+      }
+
+      .receipt-item {
+        background: white !important;
+        border-color: #333 !important;
+      }
+
+      .receipt-total {
+        background: white !important;
+        color: #333 !important;
+        border: 2px solid #333;
+      }
+    }
+
+    /* FOOTER */
+    .footer {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+      padding: 50px 20px;
+      text-align: center;
+      margin-top: 80px;
+    }
+
+    body.horror-mode .footer {
+      background: linear-gradient(135deg, #2d0000 0%, #660000 100%);
+      box-shadow: 0 0 30px rgba(255, 20, 147, 0.5) inset;
+    }
+
+    .footer-text {
+      margin-bottom: 10px;
+      font-weight: 500;
+    }
+
+    @media (max-width: 768px) {
+      .navbar .container-main {
+        padding-left: 12px;
+        padding-right: 12px;
+        gap: 10px !important;
+      }
+
+      .navbar-brand {
+        font-size: 18px;
+        gap: 6px;
+        max-width: 100%;
+      }
+
+      .navbar-brand-logo {
+        width: 48px;
+        height: 48px;
+      }
+
+      .navbar-brand-text {
+        font-size: 18px;
+        line-height: 1.1;
+      }
+
+      .hero-title {
+        font-size: 36px;
+      }
+
+      .nav-links {
+        width: 100%;
+        gap: 10px;
+        justify-content: flex-start;
+        align-items: stretch;
+      }
+
+      .search-input {
+        width: 100%;
+        max-width: 100%;
+        margin-top: 0;
+      }
+
+      .nav-links .form-control {
+        width: 100% !important;
+        max-width: 100%;
+      }
+
+      .nav-links .nav-link {
+        width: 100%;
+        text-align: center;
+        white-space: normal;
+      }
+
+      .grid-layout {
+        grid-template-columns: 1fr;
+        gap: 20px;
+      }
+
+      .receipt-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .goog-te-banner-frame.skiptranslate {
+      display: none !important;
+    }
+
+    body {
+      top: 0 !important;
+    }
+  </style>
+</head>
+<body>
+  <div id="google_translate_element" style="display:none;"></div>
+  <div id="root"></div>
+
+  <!-- React Library -->
+  <script src="https://unpkg.com/react@18/umd/react.development.js" crossorigin></script>
+  <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js" crossorigin></script>
+  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+  <script>
+    window.googleTranslateElementInit = function () {
+      new google.translate.TranslateElement(
+        {
+          pageLanguage: "en",
+          autoDisplay: false,
+          includedLanguages: "en,hi,bn,te,mr,ta,gu,kn,ml,pa"
+        },
+        "google_translate_element"
+      );
+    };
+
+    window.applyGoogleTranslateLanguage = function (langCode) {
+      const run = () => {
+        const combo = document.querySelector(".goog-te-combo");
+        if (!combo) return false;
+        combo.value = langCode === "en" ? "" : langCode;
+        combo.dispatchEvent(new Event("change"));
+        return true;
+      };
+      if (run()) return;
+      let tries = 0;
+      const interval = setInterval(() => {
+        tries += 1;
+        if (run() || tries > 40) clearInterval(interval);
+      }, 250);
+    };
+  </script>
+  <script src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
+
+  <script type="text/babel">
+    const { useState, useEffect } = React;
+
+    const TRAVEL_PACKAGES = {
+      "Taj Mahal": [{name:"Taj Same Day", company:"India Heritage", details:"Train + guide + hotel", price:4500, days:1, nights:0}, {name:"Taj 2 Days Luxury", company:"Romantic India", details:"Luxury hotel + rose petals + fine dining", price:18000, days:2, nights:1}, {name:"Agra Complete 3 Days", company:"Incredible India", details:"Hotels + Taj + Fort + Mehtab + meals", price:32000, days:3, nights:2}],
+      "Red Fort": [{name:"Fort Heritage Tour", company:"Delhi Walks", details:"Guided tour + light show + meals", price:2500, days:1, nights:0}, {name:"Delhi 2 Days Deluxe", company:"Heritage Tour Co", details:"Hotel + Red Fort + monuments + meals", price:12000, days:2, nights:1}],
+      "Agra Fort": [{name:"Fort & Gardens", company:"Agra Tours", details:"Fort tour + guide + lunch", price:2000, days:1, nights:0}, {name:"Agra Heritage 2N", company:"Mughal Tours", details:"Hotel + Fort + gardens + guide", price:9500, days:2, nights:1}],
+      "Mysore Palace": [{name:"Palace Day Tour", company:"Mysore Heritage", details:"Palace + gardens + guide + meals", price:3000, days:1, nights:0}, {name:"Mysore 2 Days Royal", company:"South India Tours", details:"Hotel + palace + heritage sites + meals", price:14000, days:2, nights:1}],
+      "Hawa Mahal": [{name:"Pink City Tour", company:"Jaipur Tours", details:"Hotel + Hawa Mahal + City Palace + meals", price:3000, days:1, nights:0}, {name:"Jaipur 2 Days", company:"Rajasthan Tours", details:"All major sites + guide + meals", price:12000, days:2, nights:1}],
+      "India Gate": [{name:"Delhi Monument Tour", company:"Delhi City Tours", details:"Guided tour + photography + meals", price:1500, days:1, nights:0}, {name:"Delhi Full Day", company:"Capital Tours", details:"All major monuments + guide + meals", price:8000, days:1, nights:0}],
+      "Gateway of India": [{name:"Gateway Heritage", company:"Mumbai Tours", details:"Gateway + island tour + meals", price:3500, days:1, nights:0}, {name:"Mumbai 2 Days", company:"Metro Tours", details:"Hotel + monuments + guide + meals", price:10000, days:2, nights:1}],
+      "Charminar": [{name:"Hyderabad Heritage", company:"Hyderabad Tours", details:"Charminar + old city + guide + meals", price:2500, days:1, nights:0}, {name:"Hyderabad 2 Days", company:"City Tours", details:"Hotel + monuments + caves + guide", price:11000, days:2, nights:1}],
+      "Jantar Mantar": [{name:"Astronomy Tour", company:"Jaipur Heritage", details:"Ancient observatory + guide + astronomy talk", price:2000, days:1, nights:0}],
+      "Golconda Fort": [{name:"Fort Exploration", company:"Hyderabad Heritage", details:"Fort + light show + guide + meals", price:3000, days:1, nights:0}, {name:"Hyderabad Complete", company:"Heritage Tours", details:"Hotel + Fort + Charminar + guide", price:13000, days:2, nights:1}],
+      "Lalbagh Botanical Garden": [{name:"Garden Day Explorer", company:"Bangalore Green Tours", details:"Guided walk + transport + meals", price:2600, days:1, nights:0}],
+      "Cubbon Park": [{name:"Park & City Trail", company:"Namma Tours", details:"Morning trail + museum stop + brunch", price:2200, days:1, nights:0}],
+      "ISKCON Temple Bangalore": [{name:"Temple Heritage Visit", company:"Spiritual Routes", details:"Temple darshan + guide + city transfer", price:2400, days:1, nights:0}],
+      "Nandi Hills": [{name:"Sunrise Hills Tour", company:"Adventure Bangalore", details:"Early morning trip + breakfast + viewpoints", price:3200, days:1, nights:0}],
+      "Bannerghatta Biological Park": [{name:"Safari Experience", company:"Wild Trails", details:"Safari + zoo access + transfer", price:3600, days:1, nights:0}],
+      "Bangalore Fort": [{name:"Old Bangalore Heritage", company:"City History Walks", details:"Fort + museum + old city trail", price:2500, days:1, nights:0}],
+      "Khajuraho Temples Ruins": [{name:"Temple Complex Tour", company:"Khajuraho Tours", details:"Architectural tour + museum + guide", price:2800, days:1, nights:0}],
+      "Bhangarh Fort": [{name:"Ghost Tour Night", company:"Paranormal Tours", details:"Night expedition + guide + equipment", price:2500, days:1, nights:1}, {name:"Haunting Experience 2N", company:"Thrill Seekers", details:"2 night investigation + meals", price:8000, days:2, nights:2}],
+      "Agrasen ki Baoli": [{name:"Stepwell Exploration", company:"Delhi Paranormal", details:"Day tour + expert guide + photos", price:1800, days:1, nights:0}],
+      "Osman Sagar Ruins": [{name:"Haunted Ruins Tour", company:"Hyderabad Paranormal", details:"Day exploration + expert guide", price:1800, days:1, nights:0}],
+      "Mukesh Mills": [{name:"Urban Exploration", company:"Mumbai Paranormal", details:"Guided tour + photography permit", price:2200, days:1, nights:0}]
+    };
+
+    const PLACES = {
+      delhi: [
+        {name:"Red Fort", city:"Delhi", description:"Historic 17th-century red sandstone fortification spanning 254 acres in Old Delhi. Built by Mughal Emperor Shah Jahan, the fort served as the primary residence of Mughal emperors for nearly 200 years. The iconic red walls are 33 meters high and architecturally stunning. Interior features intricate marble inlay work, ornate gardens, and grand courtyards. The Diwan-i-Aam (Hall of Public Audience) and Diwan-i-Khas (Hall of Private Audience) showcase exquisite Mughal architecture. UNESCO World Heritage Site with captivating light shows in the evening, making it a must-visit landmark.", image:`images/red.jpg`, rating:4.6, reviews:8920, category:"historical"},
+        {name:"India Gate", city:"Delhi", description:"Iconic World War I memorial archway standing 42 meters tall at Rajpath. Built in 1931 to honor fallen Indian soldiers, this distinctive red and buff sandstone monument is one of Delhi's most recognizable structures. The monumental gate features architectural finesse with intricate stone carvings. Surrounding gardens and lawns create a popular gathering place for locals and tourists. Evening ambiance with brilliant illumination transforms India Gate into a romantic spot. Perfect for walks, photography, and experiencing Delhi's cultural pulse.", image:`images/indiag.jpeg`, rating:4.5, reviews:12340, category:"historical"},
+        {name:"Humayun's Tomb", city:"Delhi", description:"Magnificent red sandstone mausoleum built in 1572 by Humayun's first wife and chief consort. A UNESCO World Heritage Site representing the pinnacle of Mughal architecture with perfect symmetry and intricate lattice work (jali). Stunning Mughal gardens with pathways, water channels, and fountains surround the tomb. The structure influenced later Mughal architecture including the Taj Mahal. Intricate marble inlays and architectural detailing showcase master craftsmanship. Serene ambiance and architectural beauty make it a must-visit heritage site.", image:`images/hum.jpeg`, rating:4.4, reviews:6780, category:"historical"},
+        {name:"Qutab Minar", city:"Delhi", description:"Towering 72.5-meter minaret built in 1193 by Qutb-ud-din Aibak, featuring intricate red and buff sandstone carving. The five-story tower represents the zenith of Indo-Islamic architecture with decorative fluting and Quranic inscriptions. The base diameter is 14.3 meters, tapering toward the top. The surrounding Qutub Minar complex contains other historic structures representing different centuries of Delhi's history. Detailed stone carvings showcase master craftsmanship. A UNESCO World Heritage Site offering panoramic views from the top.", image:`images/qutub.jpg`, rating:4.5, reviews:7654, category:"historical"}
+      ],
+      agra: [
+        {name:"Taj Mahal", city:"Agra", description:"The world's most beautiful monument and one of the Seven Wonders of the World. An ivory-white marble mausoleum built by Mughal Emperor Shah Jahan for his beloved wife Mumtaz Mahal. Perfect symmetry, intricate semi-precious stone inlays, and stunning calligraphy cover every surface. Built over 22 years by 20,000 craftsmen using marble from Makrana. The structure undergoes color transformations throughout the day - pristine white at sunrise, warm golden at sunset. A symbol of eternal love and architectural perfection, attracting millions of visitors yearly.", image:`images/taj.jpg`, rating:4.9, reviews:15230, category:"monuments"},
+        {name:"Agra Fort", city:"Agra", description:"Magnificent red sandstone fortress built by Mughal emperors featuring palatial architecture and intricate designs. The fort encompasses 94 acres with imposing walls up to 21 meters high. Contains multiple palaces including Jahangiri Mahal and Khas Mahal with ornate decorative elements. Offers stunning views of Taj Mahal from its eastern walls across the Yamuna River. The Diwan-i-Aam and Diwan-i-Khas showcase exquisite marble inlay work and architectural finesse. A UNESCO World Heritage Site representing 400 years of Mughal history.", image:`images/agraf.jpg`, rating:4.5, reviews:7890, category:"historical"},
+        {name:"Mehtab Bagh", city:"Agra", description:"Serene Mughal gardens positioned opposite the Taj Mahal offering the best sunset views. Located on the eastern bank of the Yamuna River across from the Taj, these gardens provide a peaceful retreat away from crowded tourist areas. Watch the monument undergo dramatic color changes as the sun sets, creating magical photography opportunities. Particularly stunning during full moon nights when the Taj appears to glow. Well-maintained lawns, walkways, and benches offer comfortable vantage points. An ideal spot for experiencing Taj Mahal from a different perspective.", image:`images/meh.jpg`, rating:4.3, reviews:3210, category:"monuments"}
+      ],
+      jaipur: [
+        {name:"Hawa Mahal", city:"Jaipur", description:"The iconic 'Palace of Winds' featuring 953 small ornate windows built entirely of pink sandstone in 1799. Constructed by Maharaja Sawai Pratap Singh, this five-story architectural marvel allows royal women to observe street life unseen. Each window is uniquely designed with balconies, arches, and carved patterns reflecting intricate craftsmanship. The latticed windows create cooling breezes giving the palace its distinctive name. UNESCO-listed architectural innovation representing perfect blend of aesthetics and functionality. The pyramid-shaped silhouette is instantly recognizable across Jaipur's pink city. A must-photograph landmark.", image:`images/hawa.jpeg`, rating:4.4, reviews:9870, category:"historical"},
+        {name:"City Palace", city:"Jaipur", description:"Magnificent seven-story palace blending Mughal and Rajasthani architecture, partially inhabited by the royal family since 1728. Built by Maharaja Sawai Jai Singh II, the palace exemplifies architectural harmony with intricate courtyards, carved facades, and decorative elements. Museums display royal regalia, traditional costumes, manuscripts, and artifacts spanning centuries. The palace represents living heritage with functional administrative offices alongside museum areas. Visitors experience how 18th-century palatial architecture integrates with modern royal life. A unique cultural institution bridging historical splendor with contemporary Indian society.", image:`images/cityp.jpeg`, rating:4.5, reviews:6540, category:"historical"},
+        {name:"Jantar Mantar", city:"Jaipur", description:"UNESCO World Heritage Site featuring 19 astronomical observation instruments built by Maharaja Sawai Jai Singh II in 1734. This unique collection represents the finest examples of Rajasthani and Mughal astronomical science. The structures enabled predictions of celestial events and seasonal changes with remarkable accuracy. Geometric patterns and scientific precision reflect ancient Indian astronomical knowledge. Instruments include the massive Samrat Yantra (88-foot gnomon producing world's largest shadow). A remarkable blend of art, science, and architecture showcasing mathematical brilliance of the 18th century.", image:`images/jant.jpeg`, rating:4.3, reviews:4320, category:"monuments"}
+      ],
+      mumbai: [
+        {name:"Gateway of India", city:"Mumbai", description:"Iconic Indo-Gothic monument and historical archway built to commemorate British royal visit in 1911. Standing 26 meters tall with grand arched entrance overlooking the Arabian Sea. The structure combines Islamic, Gothic, and Baroque architectural elements. Serves as the symbolic gateway to Mumbai and India's premier international destination. Surrounded by restaurants, street food vendors, and shopping areas creating vibrant atmosphere. Evening visits offer stunning sea views and romantic ambiance. Perfect spot for photography and experiencing Mumbai's coastal heritage.", image:`images/gateway.jpg`, rating:4.5, reviews:10200, category:"monuments"},
+        {name:"Marine Drive", city:"Mumbai", description:"Legendary 3.6-kilometer coastal promenade famous as 'Queen's Necklace' offering stunning Arabian Sea views. The crescent-shaped stretch connects Nariman Point to Bandra featuring wide pathways, restaurants, and retail shops. Night illumination creates a necklace-like appearance when viewed from above - hence the poetic name. Popular for evening walks, jogging, and casual gatherings among locals. Nearby premium restaurants offer fine dining overlooking the sea. A romantic destination for couples and social hub for the city's residents and visitors.", image:`images/marine.jpg`, rating:4.4, reviews:8760, category:"destinations"},
+        {name:"Taj Hotel Mumbai", city:"Mumbai", description:"Legendary historic hotel opened in 1903 as a palace of splendor and architectural magnificence. The building showcases Victorian Gothic and Mughal Revival styles representing colonial-era grandeur. Iconic structure visible from Gateway of India across the Arabian Sea. The hotel offers heritage tours showcasing period furnishings, artwork, and historical exhibits. Guests experience world-class hospitality in historic ambiance with contemporary amenities. The hotel's architectural significance and cultural heritage make it a landmark worth visiting.", image:`images/tajhot.jpg`, rating:4.6, reviews:5430, category:"historical"}
+      ],
+      hyderabad: [
+        {name:"Charminar", city:"Hyderabad", description:"Iconic 16th-century monument with four grand arches standing 56 meters tall built by Muhammad Quli Qutb Shah in 1591. Each arch faces one of the cardinal directions equidistant from the center. The structure represents Indo-Islamic architecture with perfect symmetry, intricate stone carvings, and ornate minarets. Visitors can climb to the top for panoramic views of old Hyderabad and surrounding landscape. The surrounding bazaars sell traditional handicrafts, jewelry, and local merchandise. Four levels contain exhibition spaces and restaurants. A symbol of Hyderabad and must-visit landmark.", image:`images/char.jpg`, rating:4.5, reviews:9320, category:"monuments"},
+        {name:"Golconda Fort", city:"Hyderabad", description:"Majestic 11th-century fort sprawling over 87 acres representing 400 years of Qutb Shahi dynasty history. Built strategically on an elevated hill, the fort features multiple gates, bastions, palaces, and underground tunnels. The acoustic properties are remarkable - conversations at the gate are audible at the central fort location. Ancient engineering and architecture showcase military expertise and political power. Evening sound and light shows recreate historical events and legends. Sunset visits offer magnificent panoramic views of Hyderabad from fort ramparts. A UNESCO site representing South Indian medieval architecture. ", image:`images/golkonda.jpg`, rating:4.6, reviews:7640, category:"historical"},
+        {name:"Salar Jung Museum", city:"Hyderabad", description:"One of the finest art museums in the world housing 45,000+ pieces of rare artifacts, paintings, sculptures, and manuscripts. Built in 1951, the museum focuses on global art collections from various civilizations and centuries. The collection spans Egyptian mummies, European paintings, Asian sculptures, and Indian artifacts. Rare manuscripts and antique furniture showcase global craftsmanship across epochs. The museum provides invaluable cultural and historical insights. Climate-controlled galleries protect priceless artworks. A must-visit for art enthusiasts and history buffs exploring world heritage.", image:`images/salar.jpeg`, rating:4.4, reviews:5321, category:"museums"}
+      ],
+      banglore: [
+        {name:"Bangalore Palace", city:"Bangalore", description:"Stunning royal palace built in 1887 showcasing Tudor Revival and Gothic architecture. The structure spans 45,000 square feet with intricate architecture, ornate ceilings, and valuable artwork. The palace features grand staircases, period furniture, and historic memorabilia. Constructed for the Maharaja of Mysore, the palace represents late 19th-century architectural grandeur. Surrounding gardens add to the palatial charm. Museum exhibits showcase royal heritage, weapons, and historical artifacts. Guided tours provide insights into royal life and historical significance. A must-visit cultural landmark in Bangalore.", image:`images/bangp.jpeg`, rating:4.3, reviews:4521, category:"historical"},
+        {name:"Tipu Sultan's Fort", city:"Bangalore", description:"Historic 16th-century fort built by Kempe Gowda and strengthened by Tipu Sultan. The fort represents significant military and political power during South Indian history. Well-preserved architecture showcases Indo-Islamic defense strategies and construction techniques. The fort has witnessed numerous historical events and dynastical transitions. Historical museum inside exhibits weapons, artifacts, and documents from various periods. Walkways provide panoramic views of Bangalore's modern cityscape from historic vantage points. A landmark representing South India's medieval heritage and architectural resilience.", image:`images/tip.jpeg`, rating:4.2, reviews:3456, category:"historical"},
+        {name:"Vidhana Soudha", city:"Bangalore", description:"Magnificent Neo-Dravidian architectural structure built in 1956 serving as Karnataka's State Legislature. The building sprawls 700x360 feet with impressive grand facade and intricate stone carvings. The central dome dominates the skyline while decorative turrets enhance architectural beauty. Interior features ornate chambers, staircases, and artwork representing Indian artistic traditions. Though public entry to legislative areas is restricted, front plaza and exterior architecture offer stunning photo opportunities. Magnificent evening illumination transforms the structure. One of Bangalore's most impressive architectural landmarks.", image:`images/vidh.jpeg`, rating:4.1, reviews:2890, category:"monuments"}
+      ],
+      mysore: [
+        {name:"Mysore Palace", city:"Mysore", description:"Spectacular royal palace showcasing Indo-Saracenic architecture built in 1912 for the Maharaja of Mysore. The palace spans 245,000 square feet with three stories and intricate architectural details. The magnificent dome, ornate arches, and decorative elements reflect grand palatial design. Interior features ornate halls, staircases with intricate railings, and valuable artwork collected by the royal family. The palace is illuminated with 10,000 lights during Dussehra festival creating spectacular visual effects. Museum exhibits display royal regalia, weapons, paintings, and historical artifacts. A must-visit landmark representing South Indian royal heritage.", image:`images/mysp.jpeg`, rating:4.7, reviews:8932, category:"historical"},
+        {name:"Brindavan Gardens", city:"Mysore", description:"Stunning terraced gardens spanning 60 acres showcasing botanical excellence and horticultural design. Built in 1927 across the Kaveri River dam, the gardens feature multiple levels with intricate landscaping. Colorful flower beds, ornamental fountains, and manicured lawns create a botanical paradise. The gardens showcase rare plant species and carefully curated landscaping representing diverse botanical ecosystems. Evening illumination with musical fountains creates magical ambiance. Perfect for leisurely walks, family outings, and nature photography. One of India's most beautiful gardens representing horticultural craftsmanship.", image:`images/brinp.jpeg`, rating:4.6, reviews:6543, category:"nature"},
+        {name:"Chamundeshwari Temple Devarayanadurga", city:"Mysore", description:"Historic hilltop temple complex offering panoramic views of Mysore city from elevated vantage points. The temple sits 3,480 feet above sea level with trekking trails winding through scenic forests. Spiritual significance combined with natural beauty creates unique pilgrimage and adventure experience. Sunrise hikes reward trekkers with breathtaking views and peaceful morning ambiance. Historic stone structures and ancient carvings showcase centuries of architectural and spiritual heritage. Adventure seekers and spiritual devotees equally appreciate the location. A destination combining nature, history, and cultural significance.", image:`images/sree.jpeg`, rating:4.5, reviews:5321, category:"adventure"}
+      ],
+      kolkata: [
+        {name:"Victoria Memorial", city:"Kolkata", description:"Magnificent white marble monument built in 1906 commemorating Queen Victoria's life and reign. The structure features dome, turrets, and detailed stone carvings representing Victorian architecture inspiration. The monument spans 338-foot east-west and 228-foot north-south with grand central hall. The ground floor houses the Indian Museum with valuable historical artifacts, manuscripts, and artworks. Surrounding gardens provide serene environment for leisurely walks. Evening illumination creates ethereal ambiance. A symbol of Kolkata's colonial heritage and architectural grandeur. Must-visit landmark for history enthusiasts.", image:`images/vict.jpg`, rating:4.6, reviews:7234, category:"monuments"},
+        {name:"Indian Museum", city:"Kolkata", description:"India's oldest museum established in 1814 housing extensive collections of natural history, art, and artifacts. The museum spans 3,000+ specimens covering zoology, geology, and paleontology with rare fossils and skeletons. Art galleries display paintings, sculptures, and decorative arts from various Indian artistic traditions. Numismatic collections showcase historic coins and currency. Egyptian mummies and ancient artifacts provide global perspective. Comprehensive exhibitions educate visitors about natural sciences and cultural heritage. A repository of knowledge representing India's diverse natural and cultural heritage. Essential visit for learners and researchers.", image:`images/indmus.jpeg`, rating:4.4, reviews:5678, category:"museums"},
+        {name:"St Paul's Cathedral", city:"Kolkata", description:"Historic 19th-century Gothic Revival cathedral completed in 1847 representing Christian architectural heritage. The cathedral features impressive stained glass windows, towering spire, and intricate stone carvings. Gothic arches, ribbed vaults, and decorative elements showcase European architectural influence. The cathedral seats 2,000 people reflecting its significance as major religious center. Historical burial grounds contain graves of colonial-era notable figures. Well-preserved interiors showcase period artwork and religious artifacts. Architectural significance and historical importance make it a cultural landmark worth visiting.", image:`images/stpaul.jpeg`, rating:4.3, reviews:4123, category:"monuments"}
+      ],
+      varanasi: [
+        {name:"Kashi Vishwanath Temple Complex", city:"Varanasi", description:"Ancient sacred Hindu temple complex dedicated to Lord Shiva representing centuries of spiritual significance. The temple showcases intricate architecture with ornate spires, carved pillars, and decorative elements. The sanctum sanctorum contains revered Shiva Lingam worshipped for millennia. The temple sprawls across multiple courtyards with shrines dedicated to various deities. The surrounding ghats (riverfront steps) extend to the Ganges River creating spiritual landscape. Daily rituals and ceremonies maintain sacred traditions. A pilgrimage destination attracting millions seeking spiritual enlightenment. The temple represents India's religious heritage and cultural continuity.", image:`images/kashi.jpeg`, rating:4.7, reviews:8765, category:"spiritual"},
+        {name:"Ramnagar Fort", city:"Varanasi", description:"Historic fort built in the 18th century for the Maharaja of Varanasi showcasing Indo-Islamic architecture. The fort overlooks the Ganges River with strategic positioning defended by fortification walls and bastions. The palace features intricate courtyards, decorative carvings, and artistic embellishments. Museum exhibits display royal artifacts, weapons, manuscripts, and historical memorabilia spanning centuries. Boat rides provide river perspectives highlighting the fort's architectural prominence. The fort represents Varanasi's royal heritage and military history. A cultural landmark offering insights into the city's medieval past and architectural traditions.", image:`images/ramnagar.jpeg`, rating:4.3, reviews:3654, category:"historical"},
+        {name:"Sarnath Museum", city:"Varanasi", description:"Museum housing Buddhist artistic and archaeological treasures from ancient Sarnath civilization. The museum contains sculpture collections, manuscripts, and artifacts representing early Buddhist teachings and art. Stone sculptures showcase Mauryan, Gupta, and Mughal period artistic traditions. The Lion Capital sculpture depicts Buddhist historical significance. Rare manuscripts on palm leaves preserve ancient Buddhist texts and knowledge systems. The museum provides comprehensive Buddhist art history and spiritual teachings education. A destination for art historians, Buddhist scholars, and cultural enthusiasts seeking spiritual and scholarly insights.", image:`images/sarant.jpeg`, rating:4.4, reviews:3321, category:"museums"}
+      ],
+      horror: [
+        {name:"Bhangarh Fort", city:"Rajasthan", description:"Abandoned 17th-century fort surrounded by legends of curses and paranormal activity. No one dares to stay after sunset due to reported hauntings and eerie sounds. The fort was allegedly cursed by a saint after a romantic betrayal tragedy. Paranormal investigators document strange phenomena including ghostly apparitions, disembodied voices, and unexplained occurrences. Local police have posted warnings prohibiting nighttime entry. Explore at your own risk knowing the terror that emerges at night.", image:`images/bhang.jpg`, rating:3.2, reviews:4320, category:"horror"},
+        {name:"Agrasen ki Baoli", city:"Delhi", description:"Mysterious 14-storey abandoned stepwell shrouded in dark folklore and paranormal legends. This intricate structure descends 60 feet with 103 geometrically arranged stairs forming hypnotic patterns. Local legends speak of paranormal activities, lost souls trapped within, and suicides within its depths. The echoing chambers and echoing darkness create deeply unsettling atmosphere. Urban explorers report disorienting experiences and unexplained phenomena within the structure.", image:`images/agrsen.jpeg`, rating:3.3, reviews:2890, category:"horror"},
+        {name:"Mukesh Mills", city:"Mumbai", description:"Abandoned textile mill sprawling across acres representing Mumbai's industrial past now shrouded in paranormal mystery. Once employing thousands, the complex now stands desolate with crumbling structures, overgrown gardens, and eerie silence amplifying every sound. Urban legends tell of apparitions, strange occurrences, and unexplained shadows. The decaying machinery and empty chambers create oppressive ambience. Paranormal teams regularly investigate the site reporting supernatural phenomena including apparitions and disembodied voices.", image:`images/mukesh.jpeg`, rating:3.1, reviews:1540, category:"horror"},
+        {name:"Osman Sagar Lake Ruins", city:"Hyderabad", description:"Eerie remains of a once-thriving resort now completely abandoned and merged with the landscape. The decaying structure sits isolated beside the cold lake waters surrounded by dense forests. Local legends speak of multiple tragic incidents cursing the location with supernatural presence. Paranormal enthusiasts report apparitions of former guests, disembodied laughter, and unexplained phenomena. The oppressive silence amplifies every sound creating atmosphere of dread.", image:`images/osmanru.jpg`, rating:2.9, reviews:420, category:"horror"},
+        {name:"Hyderabad Fort Crumbling Tower", city:"Hyderabad", description:"Ancient fort tower crumbling with age, surrounded by decay and paranormal legends. The deteriorating structure stands as eerie monument to forgotten history with unexplained sounds echoing through chambers. Local stories speak of soldiers perishing during historical battles now trapped between worlds. Paranormal investigators report shadow figures, disembodied footsteps, and sudden cold spots. The isolated location deep within old fort compound amplifies supernatural atmosphere.", image:`images/hydfcru.jpg`, rating:2.8, reviews:310, category:"horror"},
+        {name:"Golconda Fort - Hidden Tunnels", city:"Hyderabad", description:"Massive fort complex contains unexplored underground tunnel systems rumored to be haunted. Legends speak of imprisoned soldiers, treasure, and paranormal guardians protecting hidden riches. The pitch-black tunnels create disorienting experiences with reports of apparitions guiding lost explorers. Acoustic properties create mysterious echoes and sounds without identifiable sources. Local paranormal researchers have documented unexplained phenomena within the tunnel complex.", image:`images/golkhid.jpg`, rating:3.0, reviews:280, category:"horror"}
+      ]
+    };
+
+    const HYDERABAD_EXTRA_SPOTS = [
+      { name: "Markata Karya Siddhi Hanuman Temple", city: "Hyderabad", description: "Popular spiritual temple in Hyderabad.", image: `images/marka.jpeg`, rating: 4.5, reviews: 2140, category: "spiritual" },
+      { name: "Gandikota", city: "Hyderabad", description: "Scenic canyon-style getaway from Hyderabad.", image: `images/gandi.jpg`, rating: 4.4, reviews: 1870, category: "adventure" },
+      { name: "Kondapochamma Reservoir", city: "Hyderabad", description: "Peaceful reservoir with sunset viewpoints.", image: `images/konda.jpg`, rating: 4.3, reviews: 1160, category: "nature" },
+      { name: "Bansilalpet Step Well", city: "Hyderabad", description: "Restored heritage step well.", image: `images/bansil.jpg`, rating: 4.2, reviews: 980, category: "historical" },
+      { name: "Chowmahalla Palace", city: "Hyderabad", description: "Royal palace complex with historic architecture.", image: `images/chow.jpg`, rating: 4.5, reviews: 3010, category: "historical" },
+      { name: "Octopus View Point", city: "Hyderabad", description: "Local viewpoint with city and lake views.", image: `images/oct.jpeg`, rating: 4.1, reviews: 740, category: "destinations" },
+      { name: "Ibramampatnam Lake", city: "Hyderabad", description: "Relaxed lakeside destination for short trips.", image: `images/ibrahim.jpeg`, rating: 4.1, reviews: 660, category: "nature" },
+      { name: "Koheda", city: "Hyderabad", description: "Underrated outskirts location for calm drives.", image: `images/koheda.jpg`, rating: 4.0, reviews: 490, category: "underrated" },
+      { name: "Ananthagiri Hills", city: "Hyderabad", description: "Green hill destination for weekend trekking.", image: `images/anny.jpg`, rating: 4.4, reviews: 2230, category: "nature" },
+      { name: "Medak Fort", city: "Hyderabad", description: "Historic hill fort with panoramic views.", image: `images/medakf.jpeg`, rating: 4.2, reviews: 1220, category: "historical" },
+      { name: "Mrugavani National Park", city: "Hyderabad", description: "Urban national park and nature trail zone.", image: `images/mrug.jpg`, rating: 4.3, reviews: 1340, category: "nature" },
+      { name: "Singur Dam", city: "Hyderabad", description: "Reservoir and dam region with open landscapes.", image: `images/singur.jpeg`, rating: 4.2, reviews: 930, category: "nature" },
+      { name: "Durgam Cheruvu", city: "Hyderabad", description: "Popular urban lake and waterfront spot.", image: `images/durg.jpeg`, rating: 4.4, reviews: 2770, category: "destinations" },
+      { name: "Osman Sagar", city: "Hyderabad", description: "Classic Hyderabad lakeside destination.", image: `images/osman.jpeg`, rating: 4.3, reviews: 1970, category: "nature" },
+      { name: "Himayat Sagar", city: "Hyderabad", description: "Reservoir area ideal for evening drives.", image: `images/himayat.jpg`, rating: 4.2, reviews: 1150, category: "nature" },
+      { name: "Moula Ali Hill", city: "Hyderabad", description: "Hill climb with viewpoints over the city.", image: `images/mouli.jpeg`, rating: 4.3, reviews: 1640, category: "adventure" }
+    ];
+
+    const HYDERABAD_HORROR_SPOTS = [
+      { name: "Kundanbagh House", city: "Hyderabad", description: "Known in local folklore for paranormal stories.", image: `images/kundan.jpeg`, rating: 3.1, reviews: 510, category: "horror" },
+      { name: "Khairatabad Science College", city: "Hyderabad", description: "Urban legend hotspot with eerie atmosphere.", image: `images/khai.jpg`, rating: 3.0, reviews: 420, category: "horror" },
+      { name: "Golkonda Fort", city: "Hyderabad", description: "Old fort corridors linked with ghost stories.", image: `images/golkhid.jpg`, rating: 3.2, reviews: 640, category: "horror" },
+      { name: "Irum Manzil Palace", city: "Hyderabad", description: "Historic site associated with haunted legends.", image: `images/Irrum.jpg`, rating: 3.1, reviews: 300, category: "horror" },
+      { name: "Nizams Guest House", city: "Hyderabad", description: "Old guest house with unsettling night stories.", image: `images/nizam.jpeg`, rating: 3.0, reviews: 250, category: "horror" },
+      { name: "Maya Castle", city: "Hyderabad", description: "Abandoned structure with strange sound reports.", image: `images/maya.jpg`, rating: 2.9, reviews: 290, category: "horror" },
+      { name: "Shamshabad Airport Road", city: "Hyderabad", description: "Road stretch known for eerie midnight drives.", image: `images/sham.jpg`, rating: 2.8, reviews: 210, category: "horror" },
+      { name: "Dedh Lakh Ghar", city: "Hyderabad", description: "Old residence with long-running haunted tales.", image: `images/dedh.jpeg`, rating: 3.0, reviews: 190, category: "horror" },
+      { name: "Ravindra Nagar", city: "Hyderabad", description: "Locality often listed in Hyderabad horror trails.", image: `images/ravind.jpg`, rating: 2.9, reviews: 240, category: "horror" }
+    ];
+
+    PLACES.hyderabad = [...PLACES.hyderabad, ...HYDERABAD_EXTRA_SPOTS];
+    PLACES.horror = [...PLACES.horror, ...HYDERABAD_HORROR_SPOTS];
+
+    const BANGALORE_EXTRA_SPOTS = [
+      { name: "Lalbagh Botanical Garden", city: "Bangalore", description: "Historic botanical garden with a famous glass house.", image: `images/lal.jpeg`, rating: 4.6, reviews: 6420, category: "nature" },
+      { name: "Cubbon Park", city: "Bangalore", description: "Large urban park ideal for walks, cycling, and greenery.", image: `images/cub.jpeg`, rating: 4.5, reviews: 5900, category: "nature" },
+      { name: "ISKCON Temple Bangalore", city: "Bangalore", description: "Major spiritual and architectural landmark in the city.", image: `images/isk.jpeg`, rating: 4.7, reviews: 7100, category: "spiritual" },
+      { name: "Nandi Hills", city: "Bangalore", description: "Popular sunrise viewpoint destination near Bangalore.", image: `images/nandi.jpeg`, rating: 4.5, reviews: 4880, category: "adventure" },
+      { name: "Bannerghatta Biological Park", city: "Bangalore", description: "Wildlife park with safari and zoo attractions.", image: `images/banner.jpg`, rating: 4.4, reviews: 3640, category: "nature" },
+      { name: "Bangalore Fort", city: "Bangalore", description: "Historic fort structure from Kempe Gowda era.", image: `images/bangf.jpeg`, rating: 4.2, reviews: 2280, category: "historical" }
+    ];
+
+    PLACES.bangalore = [...(PLACES.banglore || []), ...BANGALORE_EXTRA_SPOTS];
+
+    const CITY_INSIGHTS = {
+      Delhi: { food: "Chole Bhature, Kebabs, Chaat", weather: "Summer 28-42 C, Winter 8-22 C" },
+      Agra: { food: "Petha, Bedai, Mughlai food", weather: "Summer 30-43 C, Winter 7-24 C" },
+      Jaipur: { food: "Dal Baati, Laal Maas, Ghewar", weather: "Summer 30-44 C, Winter 9-25 C" },
+      Mumbai: { food: "Vada Pav, Pav Bhaji, Bhel", weather: "Humid tropical climate, 20-34 C" },
+      Hyderabad: { food: "Biryani, Haleem, Irani Chai", weather: "Summer 28-41 C, Winter 14-28 C" },
+      Bangalore: { food: "Dosa, Bisi Bele Bath, Filter Coffee", weather: "Pleasant climate, 15-33 C" },
+      Mysore: { food: "Mysore Pak, Dosa, Puliyogare", weather: "Moderate weather, 17-33 C" },
+      Kolkata: { food: "Kathi Roll, Fish Curry, Mishti Doi", weather: "Humid summer, mild winter, 13-38 C" },
+      Varanasi: { food: "Kachori Sabzi, Malaiyyo, Chaat", weather: "Summer 30-43 C, Winter 8-24 C" }
+    };
+
+    const STORAGE_KEYS = {
+      users: "xplore_users",
+      currentUser: "xplore_current_user",
+      pendingBooking: "xplore_pending_booking",
+      paymentSuccess: "xplore_payment_success",
+      reviewRewards: "xplore_review_rewards",
+      language: "xplore_language",
+      pointsHistory: "xplore_points_history",
+      userPosts: "xplore_user_posts"
+    };
+
+    const LANGUAGE_OPTIONS = [
+      { code: "en", label: "English" },
+      { code: "hi", label: "Hindi" },
+      { code: "bn", label: "Bengali" },
+      { code: "te", label: "Telugu" },
+      { code: "mr", label: "Marathi" },
+      { code: "ta", label: "Tamil" },
+      { code: "gu", label: "Gujarati" },
+      { code: "kn", label: "Kannada" },
+      { code: "ml", label: "Malayalam" },
+      { code: "pa", label: "Punjabi" }
+    ];
+
+    const TRANSLATIONS = {
+      en: {
+        appName: "X-PLORA INDIA",
+        searchPlaceholder: "Search destinations...",
+        horrorMode: "Horror Mode",
+        exitHorror: "Exit Horror",
+        heroNormalTitle: "Explore India's Top Tourist Destinations",
+        heroHorrorTitle: "Explore Dark & Haunted Locations in India",
+        heroNormalSubtitle: "Book your next unforgettable Indian journey",
+        heroHorrorSubtitle: "spine-chilling paranormal adventure",
+        selectCities: "Select Popular Cities",
+        selectHaunted: "Select Haunted Locations",
+        spinNow: "Spin Random Horror Place",
+        spinNeedCity: "Select a city to spin.",
+        reviewAdded: "Review added successfully! 10 points awarded.",
+        reviewNoPoints: "Review added. Points already granted for this place.",
+        loginRequired: "Please login with @gmail.com account.",
+        proceedPayment: "Proceed To Payment",
+        booked: "Booked"
+      }
+    };
+
+    const allPlaces = Object.values(PLACES).flat();
+
+    function getT(lang, key) {
+      return (TRANSLATIONS[lang] && TRANSLATIONS[lang][key]) || TRANSLATIONS.en[key] || key;
+    }
+
+    function getTierInfo(points) {
+      if (points >= 500) return { name: "Platinum", medal: "\uD83C\uDFC6" };
+      if (points >= 250) return { name: "Gold", medal: "\uD83E\uDD47" };
+      if (points >= 100) return { name: "Silver", medal: "\uD83E\uDD48" };
+      return { name: "Bronze", medal: "\uD83E\uDD49" };
+    }
+
+    function getDiscountPercent(points) {
+      if (points >= 2200) return 20;
+      if (points >= 1800) return 18;
+      if (points >= 1500) return 15;
+      if (points >= 1200) return 12;
+      if (points >= 1000) return 10;
+      if (points >= 800) return 8;
+      if (points >= 600) return 5;
+      return 0;
+    }
+
+    function getPlaceId(place) {
+      return `${place.name}::${place.city}`;
+    }
+
+    function normalizeUser(user) {
+      if (!user) return null;
+      return {
+        ...user,
+        points: Number(user.points || 0),
+        favorites: Array.isArray(user.favorites) ? user.favorites : [],
+        bookedPlaceIds: Array.isArray(user.bookedPlaceIds) ? user.bookedPlaceIds : [],
+        bookedPlaces: Array.isArray(user.bookedPlaces) ? user.bookedPlaces : []
+      };
+    }
+
+    function readPointsHistory() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEYS.pointsHistory);
+        return raw ? JSON.parse(raw) : {};
+      } catch (e) {
+        return {};
+      }
+    }
+
+    function appendPointsHistory(email, entry) {
+      if (!email) return;
+      const map = readPointsHistory();
+      const safeEmail = String(email).toLowerCase();
+      const list = Array.isArray(map[safeEmail]) ? map[safeEmail] : [];
+      if (entry?.eventId && list.some(item => item.eventId === entry.eventId)) {
+        return;
+      }
+      map[safeEmail] = [{ ...entry, createdAt: new Date().toISOString() }, ...list];
+      localStorage.setItem(STORAGE_KEYS.pointsHistory, JSON.stringify(map));
+    }
+
+    function isValidGmail(email) {
+      return /^[a-zA-Z0-9._%+-]+@gmail\.com$/i.test((email || "").trim());
+    }
+
+    function generateReviews(total) {
+      const names = ["Ananya Kumar","Rahul Singh","Priya Patel","Vikram Sharma","Sneha Gupta","Amit Reddy","Deepa Mishra","Rohan Verma","Neha Iyer","Sanjay Nair"];
+      const comments = ["Absolutely amazing!","Best vacation ever!","Worth every rupee!","Stunning place!","Must visit!","Incredible experience!","Highly recommended!","Perfect getaway!","Breathtaking views!","Life-changing trip!"];
+      const count = Math.min(5, Math.floor(total / 2000));
+      return Array.from({length:count}).map(()=>({
+        user: names[Math.floor(Math.random()*names.length)],
+        rating: Math.floor(Math.random()*4)+2,
+        comment: comments[Math.floor(Math.random()*comments.length)]
+      }));
+    }
+
+    function Header({onSearch, onHorror, isHorror}) {
+      return (
+        <nav className="navbar">
+          <div className="container-main" style={{display:'flex',justifyContent:'space-between',alignItems:'center'}}>
+            <a className="navbar-brand">
+              <img src="images/logo.png" alt="X-PLORA logo" className="navbar-brand-logo" />
+              <span className="navbar-brand-text">X-PLORA INDIA</span>
+            </a>
+            <div className="nav-links">
+              <input type="text" className="search-input" placeholder="Search destinations..." onChange={e=>onSearch(e.target.value)} />
+              <button className={`nav-link horror ${isHorror?'active':''}`} onClick={onHorror}>
+                {isHorror?'ðŸ‘» Exit Horror':'ðŸ‘» Horror Mode'}
+              </button>
+            </div>
+          </div>
+        </nav>
+      );
+    }
+
+    function Hero({isHorror}) {
+      return (
+        <div className="hero-section">
+          <div className="hero-content">
+            <h1 className="hero-title">{isHorror?'Explore Dark & Haunted Locations in India':'Explore India\'s Top Tourist Destinations'}</h1>
+            <p className="hero-subtitle">{isHorror?'Book your spine-chilling paranormal adventure':'Book your next unforgettable Indian journey'}</p>
+          </div>
+        </div>
+      );
+    }
+
+    function CityFilter({onCitySelect, isHorror, cities}) {
+      return (
+        <div className="filter-section">
+          <div className="filter-title">{isHorror?'Select Haunted Locations':'Select Popular Cities'}</div>
+          <div>
+            {cities.map(c=>(
+              <button key={c} className="category-btn" onClick={()=>onCitySelect(c)}>
+                {c}
+              </button>
+            ))}
+          </div>
+        </div>
+      );
+    }
+
+    function PlaceCard({place, onSelect, isHorror}) {
+      return (
+        <div className="place-card" onClick={()=>onSelect(place)}>
+          <div style={{position:'relative',overflow:'hidden'}}>
+            <img src={place.image} alt={place.name} className="card-image" />
+            <div className="card-badge" style={{background: place.category==='horror'?'#ff1493':'#667eea'}}>{place.category==='horror'?'ðŸ‘» Paranormal':'ðŸŒ Tourism'}</div>
+          </div>
+          <div className="card-body">
+            <h5 className="card-title">{place.name}</h5>
+            <p className="card-location">ðŸ“ {place.city}</p>
+            <div className="card-rating">
+              <span className="rating-stars">{'â˜…'.repeat(Math.floor(place.rating))}</span>
+              {place.rating} Â· {place.reviews.toLocaleString()}
+            </div>
+          </div>
+        </div>
+      );
+    }
+
+    function DetailModal({place, onClose, isHorror}) {
+      const [showBooking,setShowBooking]=useState(false);
+      const [reviews,setReviews]=useState(generateReviews(place.reviews));
+      const [name,setName]=useState('');
+      const [email,setEmail]=useState('');
+      const [selectedPackage,setSelectedPackage]=useState(null);
+      const [cardNum,setCardNum]=useState('');
+      const [cardExp,setCardExp]=useState('');
+      const [cardCvv,setCardCvv]=useState('');
+      const [paymentDone,setPaymentDone]=useState(false);
+      const [newReview,setNewReview]=useState({user:'',rating:5,comment:''});
+
+      const packages = TRAVEL_PACKAGES[place.name] || [];
+      const isHorrorPlace = place.category === 'horror';
+
+      const getCardBrand = (num) => {
+        if (num.startsWith('4')) return 'visa';
+        if (num.startsWith('5')) return 'mastercard';
+        if (num.startsWith('6')) return 'rupay';
+        return 'unknown';
+      };
+
+      const handlePayment = () => {
+        if (!selectedPackage) {
+          alert('Please select a travel package');
+          return;
+        }
+        if (cardNum.length<15 || !cardExp || cardCvv.length<3) {
+          alert('Please enter valid card details');
+          return;
+        }
+        setPaymentDone(true);
+      };
+
+      const handleAddReview = () => {
+        if (newReview.user && newReview.comment) {
+          setReviews([...reviews,newReview]);
+          setNewReview({user:'',rating:5,comment:''});
+          alert('Review added successfully!');
+        }
+      };
+
+      const cardBrand = getCardBrand(cardNum);
+
+      return (
+        <div className="modal-overlay" onClick={onClose}>
+          <div className="modal-content" onClick={e=>e.stopPropagation()}>
+            <div className="modal-header">
+              <h2>{place.name}</h2>
+              <button className="modal-close" onClick={onClose}>âœ•</button>
+            </div>
+            <div className="modal-body">
+              <img src={place.image} alt={place.name} className="detail-image" />
+              <h2 className="detail-title">{place.name}</h2>
+              <div className="detail-rating">â­ {place.rating} Â· {place.reviews.toLocaleString()} verified reviews</div>
+              <p className="detail-description">{place.description}</p>
+
+              {!showBooking && !isHorrorPlace && (
+                <button className="btn-book" onClick={()=>setShowBooking(true)}>ðŸŽ« View Travel Packages & Book</button>
+              )}
+
+              {!showBooking && isHorrorPlace && (
+                <div style={{padding:20,background:isHorror?'rgba(255,20,147,0.1)':'#f0f0f0',borderRadius:10,textAlign:'center',color:isHorror?'#ff1493':'#333'}}>
+                  <p style={{fontSize:16,fontWeight:800}}>ðŸ“ Open Access Location</p>
+                  <p style={{marginTop:8,fontSize:14}}>Anyone can visit freely. This is an abandoned/haunted location.</p>
+                </div>
+              )}
+
+              {showBooking && !paymentDone && !isHorrorPlace && packages.length > 0 && (
+                <div className="booking-form">
+                  <h4 style={{fontSize:20,fontWeight:800,marginBottom:20,color: isHorror?'#ff1493':'#333'}}>ðŸ“¦ Select Travel Package</h4>
+                  <div className="packages-grid">
+                    {packages.map((pkg,idx)=>(
+                      <div key={idx} className={`package-card ${selectedPackage===idx?'selected':''}`} onClick={()=>setSelectedPackage(idx)}>
+                        <div className="package-badge">{idx===0?'POPULAR':'BEST VALUE'}</div>
+                        <div className="package-name">{pkg.name}</div>
+                        <div className="package-company">by {pkg.company}</div>
+                        <div className="package-duration">ðŸ“… {pkg.days} Day{pkg.days>1?'s':''} {pkg.nights>0?`â€¢ ${pkg.nights} Night${pkg.nights>1?'s':''}`:''}</div>
+                        <div className="package-details">{pkg.details}</div>
+                        <div className="package-price">â‚¹{pkg.price.toLocaleString()}</div>
+                      </div>
+                    ))}
+                  </div>
+
+                  <div style={{marginTop:30}}>
+                    <h4 style={{fontSize:18,fontWeight:800,marginBottom:15,color: isHorror?'#ff1493':'#333'}}>ðŸ‘¤ Guest Information</h4>
+                    <div className="form-group">
+                      <label className="form-label">Full Name</label>
+                      <input type="text" className="form-control" value={name} onChange={e=>setName(e.target.value)} placeholder="Enter your full name" />
+                    </div>
+                    <div className="form-group">
+                      <label className="form-label">Email Address</label>
+                      <input type="email" className="form-control" value={email} onChange={e=>setEmail(e.target.value)} placeholder="your@email.com" />
+                    </div>
+
+                    {selectedPackage!==null && (
+                      <div style={{background: isHorror?'rgba(255,20,147,0.1)':'#f0f0f0',padding:15,borderRadius:8,marginBottom:20,border: isHorror?'1px solid rgba(255,20,147,0.3)':'none'}}>
+                        <p style={{color: isHorror?'#ff1493':'#333',fontWeight:600}}>ðŸ“¦ Package: {packages[selectedPackage].name}</p>
+                        <p style={{color: isHorror?'#ff1493':'#333'}}>ðŸ“… Duration: {packages[selectedPackage].days} Day{packages[selectedPackage].days>1?'s':''} {packages[selectedPackage].nights>0?`â€¢ ${packages[selectedPackage].nights} Night${packages[selectedPackage].nights>1?'s':''}`:''}</p>
+                        <p style={{color: isHorror?'#ff1493':'#333'}}>{packages[selectedPackage].details}</p>
+                        <p style={{fontSize:18,fontWeight:'bold',color: isHorror?'#ff1493':'#667eea',marginTop:10}}>ðŸ’° Price: â‚¹{packages[selectedPackage].price.toLocaleString()}</p>
+                      </div>
+                    )}
+
+                    <h4 style={{fontSize:18,fontWeight:800,marginBottom:15,color: isHorror?'#ff1493':'#333'}}>ðŸ’³ Payment Details</h4>
+                    <div className="form-group">
+                      <label className="form-label">Card Number (16 digits)</label>
+                      <div className="card-input-wrapper">
+                        <input type="text" className="form-control" value={cardNum} onChange={e=>setCardNum(e.target.value.replace(/\D/g,'').slice(0,16))} placeholder="1234 5678 9012 3456" maxLength="16" style={{paddingRight:120}} />
+                        <div className="card-logos">
+                          <div className={`card-logo visa ${cardBrand==='visa'?'active':''}`}>VISA</div>
+                          <div className={`card-logo mastercard ${cardBrand==='mastercard'?'active':''}`}>MC</div>
+                          <div className={`card-logo rupay ${cardBrand==='rupay'?'active':''}`}>RuPay</div>
+                        </div>
+                      </div>
+                    </div>
+                    <div style={{display:'grid',gridTemplateColumns:'1fr 1fr',gap:15}}>
+                      <div className="form-group">
+                        <label className="form-label">Expiry (MM/YY)</label>
+                        <input type="text" className="form-control" value={cardExp} onChange={e=>setCardExp(e.target.value)} placeholder="MM/YY" maxLength="5" />
+                      </div>
+                      <div className="form-group">
+                        <label className="form-label">CVV</label>
+                        <input type="text" className="form-control" value={cardCvv} onChange={e=>setCardCvv(e.target.value.replace(/\D/g,'').slice(0,3))} placeholder="123" maxLength="3" />
+                      </div>
+                    </div>
+                    {selectedPackage!==null && (
+                      <button className="btn-book" onClick={handlePayment} style={{width:'100%',marginTop:15}}>Complete Payment - â‚¹{packages[selectedPackage].price.toLocaleString()}</button>
+                    )}
+                  </div>
+                </div>
+              )}
+
+              {paymentDone && selectedPackage!==null && (
+                <div className="receipt-container">
+                  <div className="receipt-header">
+                    <div className="receipt-success">âœ… PAYMENT SUCCESSFUL</div>
+                    <div className="receipt-title">BOOKING CONFIRMATION</div>
+                  </div>
+
+                  <div className="receipt-grid">
+                    <div className="receipt-item">
+                      <div className="receipt-label">Destination</div>
+                      <div className="receipt-value">{place.name}</div>
+                    </div>
+                    <div className="receipt-item">
+                      <div className="receipt-label">Location</div>
+                      <div className="receipt-value">{place.city}</div>
+                    </div>
+                    <div className="receipt-item">
+                      <div className="receipt-label">Guest Name</div>
+                      <div className="receipt-value">{name}</div>
+                    </div>
+                    <div className="receipt-item">
+                      <div className="receipt-label">Email</div>
+                      <div className="receipt-value">{email}</div>
+                    </div>
+                    <div className="receipt-item">
+                      <div className="receipt-label">Travel Package</div>
+                      <div className="receipt-value">{packages[selectedPackage].name}</div>
+                    </div>
+                    <div className="receipt-item">
+                      <div className="receipt-label">Duration</div>
+                      <div className="receipt-value">{packages[selectedPackage].days} Day{packages[selectedPackage].days>1?'s':''} {packages[selectedPackage].nights>0?`â€¢ ${packages[selectedPackage].nights} Night${packages[selectedPackage].nights>1?'s':''}`:''}</div>
+                    </div>
+                    <div className="receipt-item">
+                      <div className="receipt-label">Operator</div>
+                      <div className="receipt-value">{packages[selectedPackage].company}</div>
+                    </div>
+                    <div className="receipt-item">
+                      <div className="receipt-label">Package Details</div>
+                      <div className="receipt-value">{packages[selectedPackage].details}</div>
+                    </div>
+                    <div className="receipt-item">
+                      <div className="receipt-label">Card Type</div>
+                      <div className="receipt-value">{cardNum.startsWith('4')?'Visa':cardNum.startsWith('5')?'Mastercard':'RuPay'}</div>
+                    </div>
+                    <div className="receipt-item">
+                      <div className="receipt-label">Card Number</div>
+                      <div className="receipt-value">****{cardNum.slice(-4)}</div>
+                    </div>
+                    <div className="receipt-item">
+                      <div className="receipt-label">Confirmation ID</div>
+                      <div className="receipt-value">XPL-{Math.random().toString(36).substr(2, 9).toUpperCase()}</div>
+                    </div>
+                  </div>
+
+                  <div className="receipt-total">
+                    <span>TOTAL AMOUNT PAID</span>
+                    <span>â‚¹{packages[selectedPackage].price.toLocaleString()}</span>
+                  </div>
+
+                  <p style={{fontSize:12,color:isHorror?'rgba(255,255,255,0.6)':'#999',textAlign:'center',marginTop:15}}>Check your email for booking details and confirmation</p>
+
+                  <button className="btn-print" onClick={()=>window.print()}>ðŸ–¨ï¸ Print Booking Receipt</button>
+
+                  <button className="btn-book" onClick={()=>{setPaymentDone(false);setShowBooking(false);setSelectedPackage(null)}} style={{marginTop:10,backgroundColor:'#6c757d'}}>Book Another Destination</button>
+                </div>
+              )}
+
+              <div className="reviews-section">
+                <h4 className="reviews-title">â­ Guest Reviews ({reviews.length})</h4>
+                {reviews.length>0?reviews.map((r,i)=>(
+                  <div key={i} className="review-item">
+                    <div className="review-user">ðŸ‘¤ {r.user}</div>
+                    <div className="review-stars">{'â˜…'.repeat(r.rating)} ({r.rating}/5)</div>
+                    <div className="review-comment">"{r.comment}"</div>
+                  </div>
+                )):<p>No reviews yet. Be the first to review!</p>}
+
+                <div style={{background: isHorror?'rgba(255,20,147,0.1)':'#f0f0f0',padding:15,marginTop:15,borderRadius:10}}>
+                  <h6 style={{fontWeight:800,marginBottom:12,color: isHorror?'#ff1493':'#333'}}>âœï¸ Add Your Review</h6>
+                  <input type="text" className="form-control" placeholder="Your name" value={newReview.user} onChange={e=>setNewReview({...newReview,user:e.target.value})} style={{marginBottom:10}} />
+                  <select className="form-control" value={newReview.rating} onChange={e=>setNewReview({...newReview,rating:parseInt(e.target.value)})} style={{marginBottom:10}}>
+                    <option value="1">1 Star - Poor</option>
+                    <option value="2">2 Stars - Fair</option>
+                    <option value="3">3 Stars - Good</option>
+                    <option value="4">4 Stars - Very Good</option>
+                    <option value="5">5 Stars - Excellent</option>
+                  </select>
+                  <textarea className="form-control" placeholder="What was your experience?" value={newReview.comment} onChange={e=>setNewReview({...newReview,comment:e.target.value})} style={{marginBottom:10,height:80,resize:'none'}}></textarea>
+                  <button className="btn-book" onClick={handleAddReview} style={{width:'100%'}}>Submit Review</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      );
+    }
+
+    function App() {
+      const [search,setSearch]=useState('');
+      const [selected,setSelected]=useState(null);
+      const [isHorror,setIsHorror]=useState(false);
+      const [selectedCity,setSelectedCity]=useState(null);
+
+      const indianCities = ['Delhi','Agra','Jaipur','Mumbai','Hyderabad','Bangalore','Mysore','Kolkata','Varanasi'];
+      const cities = isHorror?['All Paranormal']:['All',...indianCities];
+      
+      let cityPlaces = [];
+      if (isHorror) {
+        cityPlaces = PLACES.horror;
+      } else {
+        if (!selectedCity || selectedCity === 'All') {
+          cityPlaces = indianCities.flatMap(city => {
+            const key = city.toLowerCase();
+            return PLACES[key] || [];
+          });
+        } else {
+          const key = selectedCity.toLowerCase();
+          cityPlaces = PLACES[key] || [];
+        }
+      }
+
+      const filtered = cityPlaces.filter(p=>
+        p.name.toLowerCase().includes(search.toLowerCase()) || p.city.toLowerCase().includes(search.toLowerCase())
+      );
+
+      useEffect(() => {
+        if(isHorror) {
+          document.body.classList.add('horror-mode');
+        } else {
+          document.body.classList.remove('horror-mode');
+        }
+      }, [isHorror]);
+
+      return (
+        <div style={{backgroundColor: isHorror?'#1a0000':'transparent'}}>
+          <Header onSearch={setSearch} onHorror={()=>setIsHorror(!isHorror)} isHorror={isHorror} />
+          <Hero isHorror={isHorror} />
+          <div className="container-main">
+            <CityFilter onCitySelect={setSelectedCity} isHorror={isHorror} cities={cities} />
+            {filtered.length>0?(
+              <div className="grid-layout">
+                {filtered.map(p=>(
+                  <PlaceCard key={p.name} place={p} onSelect={setSelected} isHorror={isHorror} />
+                ))}
+              </div>
+            ):(
+              <div className="no-results">No destinations found. Try a different search or city.</div>
+            )}
+          </div>
+
+          {selected && <DetailModal place={selected} onClose={()=>setSelected(null)} isHorror={isHorror} />}
+
+          <div className="footer">
+            <p className="footer-text">© 2026 X-PLORA World. All Rights Reserved.</p>
+            <p className="footer-text">ðŸ“ž Call: +91 7569744869 | âœ‰ï¸ Email: vinaydattarao@gmail.com</p>
+            <p className="footer-text">Your Ultimate Global Travel Companion | Experience the World | Travel Safe</p>
+          </div>
+        </div>
+      );
+    }
+
+    function HeaderV2({
+      onSearch,
+      onHorror,
+      isHorror,
+      language,
+      onLanguageChange,
+      currentUser,
+      points,
+      tierInfo,
+      onAuthOpen,
+      onLogout,
+      onShowFavorites,
+      onShowBooked,
+      onOpenPoints
+    }) {
+      const t = (key) => getT(language, key);
+      const discount = getDiscountPercent(points || 0);
+      return (
+        <nav className="navbar">
+          <div className="container-main" style={{display:"flex",justifyContent:"space-between",alignItems:"center",gap:12,flexWrap:"wrap"}}>
+            <a className="navbar-brand">
+              <img src="images/logo.png" alt="X-PLORA logo" className="navbar-brand-logo" />
+              <span className="navbar-brand-text">{t("appName")}</span>
+            </a>
+            <div className="nav-links" style={{flexWrap:"wrap"}}>
+              <input
+                type="text"
+                className="search-input"
+                placeholder={t("searchPlaceholder")}
+                onChange={e=>onSearch(e.target.value)}
+              />
+              <select
+                className="form-control"
+                value={language}
+                onChange={e=>onLanguageChange(e.target.value)}
+                style={{width:155,borderRadius:25,border:"none",padding:"10px 14px",fontWeight:600}}
+                title="Language"
+              >
+                {LANGUAGE_OPTIONS.map(lang=>(
+                  <option key={lang.code} value={lang.code}>{lang.label}</option>
+                ))}
+              </select>
+              {currentUser && (
+                <button className="nav-link" style={{background:"rgba(255,255,255,0.2)"}} onClick={onOpenPoints}>
+                  {tierInfo.medal} Membership: {tierInfo.name} | Points: {points} {discount > 0 ? `| Discount ${discount}%` : ""}
+                </button>
+              )}
+
+              {currentUser && (
+                <button className="nav-link" style={{background:"rgba(255,255,255,0.2)"}} onClick={onShowFavorites}>
+                  {"\u2764\uFE0F"} Favourites
+                </button>
+              )}
+
+              {currentUser && (
+                <button className="nav-link" style={{background:"rgba(255,255,255,0.2)"}} onClick={onShowBooked}>
+                  {"\uD83C\uDFAB"} Booked
+                </button>
+              )}
+              <button className="nav-link" style={{background:"rgba(255,255,255,0.2)"}} onClick={currentUser ? onLogout : onAuthOpen}>
+                {currentUser ? "Logout" : "Login"}
+              </button>
+              <button className={`nav-link horror ${isHorror?"active":""}`} onClick={onHorror}>
+                {isHorror ? t("exitHorror") : t("horrorMode")}
+              </button>
+            </div>
+          </div>
+        </nav>
+      );
+    }
+
+    function HeroV2({isHorror, language}) {
+      const t = (key) => getT(language, key);
+      return (
+        <div className="hero-section">
+          <div className="hero-content">
+            <h1 className="hero-title">{isHorror?t("heroHorrorTitle"):t("heroNormalTitle")}</h1>
+            <p className="hero-subtitle">{isHorror?t("heroHorrorSubtitle"):t("heroNormalSubtitle")}</p>
+          </div>
+        </div>
+      );
+    }
+
+    function CityFilterV2({onCitySelect, isHorror, cities, selectedCity, language}) {
+      const t = (key) => getT(language, key);
+      return (
+        <div className="filter-section">
+          <div className="filter-title">{isHorror?t("selectHaunted"):t("selectCities")}</div>
+          <div>
+            {cities.map(c=>(
+              <button key={c} className={`category-btn ${selectedCity===c?"active":""}`} onClick={()=>onCitySelect(c)}>
+                {c}
+              </button>
+            ))}
+          </div>
+        </div>
+      );
+    }
+
+    function PlaceCardV2({place, onSelect, isBooked, tierInfo, language}) {
+      const t = (key) => getT(language, key);
+      return (
+        <div className="place-card" onClick={()=>onSelect(place)}>
+          <div style={{position:"relative",overflow:"hidden"}}>
+            <img src={place.image} alt={place.name} className="card-image" />
+            <div className="card-badge" style={{background: place.category==="horror"?"#ff1493":"#667eea"}}>
+              {place.category==="horror" ? "Paranormal" : "Tourism"}
+            </div>
+            {isBooked && (
+              <div className="card-badge" style={{left:15,right:"auto",background:"#28a745"}}>
+                {tierInfo.medal} {t("booked")}
+              </div>
+            )}
+          </div>
+          <div className="card-body">
+            <h5 className="card-title">{place.name}</h5>
+            <p className="card-location">Location: {place.city}</p>
+            <div className="card-rating">
+              <span className="rating-stars">{"★".repeat(Math.max(1, Math.floor(place.rating)))}</span>
+              {place.rating} · {place.reviews.toLocaleString()}
+            </div>
+          </div>
+        </div>
+      );
+    }
+
+    function AuthModalV2({onClose, onLogin, onRegister}) {
+      const [mode,setMode]=useState("login");
+      const [name,setName]=useState("");
+      const [email,setEmail]=useState("");
+      const [password,setPassword]=useState("");
+
+      const handleSubmit = () => {
+        const payload = { name: name.trim(), email: email.trim().toLowerCase(), password };
+        const result = mode==="login" ? onLogin(payload) : onRegister(payload);
+        if (result.ok) {
+          onClose();
+        } else {
+          alert(result.message);
+        }
+      };
+
+      return (
+        <div className="modal-overlay" onClick={onClose}>
+          <div className="modal-content" onClick={e=>e.stopPropagation()} style={{maxWidth:520}}>
+            <div className="modal-header">
+              <h2>{mode==="login" ? "Login" : "Register"}</h2>
+              <button className="modal-close" onClick={onClose}>×</button>
+            </div>
+            <div className="modal-body">
+              {mode==="register" && (
+                <div className="form-group">
+                  <label className="form-label">Full Name</label>
+                  <input type="text" className="form-control" value={name} onChange={e=>setName(e.target.value)} placeholder="Your full name" />
+                </div>
+              )}
+              <div className="form-group">
+                <label className="form-label">Email Address (@gmail.com)</label>
+                <input type="email" className="form-control" value={email} onChange={e=>setEmail(e.target.value)} placeholder="name@gmail.com" />
+              </div>
+              <div className="form-group">
+                <label className="form-label">Password</label>
+                <input type="password" className="form-control" value={password} onChange={e=>setPassword(e.target.value)} placeholder="Min 6 chars and one number" />
+              </div>
+              <button className="btn-book" onClick={handleSubmit} style={{width:"100%"}}>
+                {mode==="login" ? "Login" : "Create Account"}
+              </button>
+              <button className="btn-book" onClick={()=>setMode(mode==="login" ? "register" : "login")} style={{width:"100%",marginTop:10,background:"#6c757d"}}>
+                {mode==="login" ? "Need account? Register" : "Already have account? Login"}
+              </button>
+            </div>
+          </div>
+        </div>
+      );
+    }
+
+    function CollectionModalV2({title, places, onClose, onSelect}) {
+      return (
+        <div className="modal-overlay" onClick={onClose}>
+          <div className="modal-content" onClick={e=>e.stopPropagation()} style={{maxWidth:1100}}>
+            <div className="modal-header">
+              <h2>{title}</h2>
+              <button className="modal-close" onClick={onClose}>×</button>
+            </div>
+            <div className="modal-body">
+              {places.length > 0 ? (
+                <div className="grid-layout" style={{marginTop:0}}>
+                  {places.map(place=>(
+                    <div key={getPlaceId(place)} className="place-card" onClick={()=>{ onSelect(place); onClose(); }}>
+                      <img src={place.image} alt={place.name} className="card-image" />
+                      <div className="card-body">
+                        <h5 className="card-title">{place.name}</h5>
+                        <p className="card-location">Location: {place.city}</p>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              ) : (
+                <div className="no-results" style={{padding:30}}>No places available yet.</div>
+              )}
+            </div>
+          </div>
+        </div>
+      );
+    }
+
+    function DetailModalV2({
+      place,
+      onClose,
+      isHorror,
+      currentUser,
+      onAuthRequired,
+      onStartPayment,
+      onReviewReward,
+      receiptData,
+      language,
+      isFavorite,
+      onToggleFavorite
+    }) {
+      const t = (key) => getT(language, key);
+      const [showBooking,setShowBooking]=useState(false);
+      const [reviews,setReviews]=useState(generateReviews(place.reviews));
+      const [name,setName]=useState(currentUser?.name || "");
+      const [email,setEmail]=useState(currentUser?.email || "");
+      const [selectedPackage,setSelectedPackage]=useState(null);
+      const [newReview,setNewReview]=useState({user:"",rating:5,comment:""});
+
+      useEffect(() => {
+        setShowBooking(false);
+        setSelectedPackage(null);
+        setReviews(generateReviews(place.reviews));
+        setName(currentUser?.name || "");
+        setEmail(currentUser?.email || "");
+        setNewReview({user:"",rating:5,comment:""});
+      }, [place.name, place.reviews, currentUser?.name, currentUser?.email]);
+
+      const packages = TRAVEL_PACKAGES[place.name] || [];
+      const isHorrorPlace = place.category === "horror";
+      const insight = CITY_INSIGHTS[place.city] || {food:"Local specialties", weather:"Seasonal weather"};
+      const activeReceipt = receiptData && receiptData.placeName===place.name && receiptData.placeCity===place.city ? receiptData : null;
+
+      const handleProceed = () => {
+        if (!currentUser) {
+          onAuthRequired();
+          alert(t("loginRequired"));
+          return;
+        }
+        if (selectedPackage===null) {
+          alert("Please select a package.");
+          return;
+        }
+        if (!name.trim() || !isValidGmail(email)) {
+          alert("Enter valid guest details with @gmail.com.");
+          return;
+        }
+        const selectedPkg = packages[selectedPackage];
+        onStartPayment({
+          placeId: getPlaceId(place),
+          placeName: place.name,
+          placeCity: place.city,
+          placeCategory: place.category,
+          package: selectedPkg,
+          guestName: name.trim(),
+          guestEmail: email.trim().toLowerCase(),
+          userEmail: currentUser.email,
+          currentPoints: Number(currentUser.points || 0),
+          discountPercent: getDiscountPercent(Number(currentUser.points || 0))
+        });
+      };
+
+      const handleAddReview = () => {
+        if (!currentUser) {
+          onAuthRequired();
+          alert(t("loginRequired"));
+          return;
+        }
+        if (!newReview.comment.trim()) return;
+        const review = {
+          user: currentUser.name || "Guest",
+          rating: newReview.rating,
+          comment: newReview.comment.trim()
+        };
+        setReviews([...reviews, review]);
+        setNewReview({user:"",rating:5,comment:""});
+        alert(onReviewReward(place.name));
+      };
+
+      return (
+        <div className="modal-overlay" onClick={onClose}>
+          <div className="modal-content" onClick={e=>e.stopPropagation()}>
+            <div className="modal-header">
+              <h2>{place.name}</h2>
+              <button className="modal-close" onClick={onClose}>×</button>
+            </div>
+            <div className="modal-body">
+              <img src={place.image} alt={place.name} className="detail-image" />
+              <h2 className="detail-title">{place.name}</h2>
+              <button
+                className="btn-book"
+                onClick={()=>{
+                  if (!currentUser) {
+                    onAuthRequired();
+                    alert(t("loginRequired"));
+                    return;
+                  }
+                  onToggleFavorite(place);
+                }}
+                style={{marginBottom:15,background:isFavorite?"#dc3545":"#6c757d"}}
+              >
+                {isFavorite ? "\u2764\uFE0F Remove Favourite" : "\u2661 Add Favourite"}
+              </button>
+              <div className="detail-rating">★ {place.rating} · {place.reviews.toLocaleString()} verified reviews</div>
+              <p className="detail-description">{place.description}</p>
+
+              <div className="booking-form" style={{marginTop:0}}>
+                <h4 style={{fontSize:18,fontWeight:800,marginBottom:12,color:isHorror?"#ff1493":"#333"}}>Famous Food & Weather</h4>
+                <p style={{color:isHorror?"#ff1493":"#333",marginBottom:8}}><strong>Famous Food:</strong> {place.famousFood || insight.food}</p>
+                <p style={{color:isHorror?"#ff1493":"#333"}}><strong>Weather:</strong> {place.weather || insight.weather}</p>
+              </div>
+
+              {!showBooking && !isHorrorPlace && (
+                <button className="btn-book" onClick={()=>setShowBooking(true)}>View Travel Packages & Book</button>
+              )}
+
+              {!showBooking && isHorrorPlace && (
+                <div style={{padding:20,background:isHorror?"rgba(255,20,147,0.1)":"#f0f0f0",borderRadius:10,textAlign:"center",color:isHorror?"#ff1493":"#333"}}>
+                  <p style={{fontSize:16,fontWeight:800}}>Open Access Location</p>
+                  <p style={{marginTop:8,fontSize:14}}>Anyone can visit freely. This is an abandoned or haunted location.</p>
+                </div>
+              )}
+
+              {showBooking && !isHorrorPlace && packages.length > 0 && (
+                <div className="booking-form">
+                  <h4 style={{fontSize:20,fontWeight:800,marginBottom:20,color:isHorror?"#ff1493":"#333"}}>Select Travel Package</h4>
+                  <div className="packages-grid">
+                    {packages.map((pkg,idx)=>(
+                      <div key={idx} className={`package-card ${selectedPackage===idx?"selected":""}`} onClick={()=>setSelectedPackage(idx)}>
+                        <div className="package-badge">{idx===0?"POPULAR":"BEST VALUE"}</div>
+                        <div className="package-name">{pkg.name}</div>
+                        <div className="package-company">by {pkg.company}</div>
+                        <div className="package-duration">
+                          {pkg.days} Day{pkg.days>1?"s":""}{pkg.nights>0?` â€¢ ${pkg.nights} Night${pkg.nights>1?"s":""}`:""}
+                        </div>
+                        <div className="package-details">{pkg.details}</div>
+                        <div className="package-price">INR {pkg.price.toLocaleString()}</div>
+                      </div>
+                    ))}
+                  </div>
+
+                  <div style={{marginTop:30}}>
+                    <h4 style={{fontSize:18,fontWeight:800,marginBottom:15,color:isHorror?"#ff1493":"#333"}}>Guest Information</h4>
+                    <div className="form-group">
+                      <label className="form-label">Full Name</label>
+                      <input type="text" className="form-control" value={name} onChange={e=>setName(e.target.value)} placeholder="Enter your full name" />
+                    </div>
+                    <div className="form-group">
+                      <label className="form-label">Email Address</label>
+                      <input type="email" className="form-control" value={email} onChange={e=>setEmail(e.target.value)} placeholder="name@gmail.com" />
+                    </div>
+                    {currentUser && selectedPackage!==null && getDiscountPercent(Number(currentUser.points || 0))>0 && (
+                      <p style={{marginBottom:10,fontWeight:700,color:isHorror?"#ff1493":"#333"}}>
+                        💸 Discount available: {getDiscountPercent(Number(currentUser.points || 0))}% will be applied at payment.
+                      </p>
+                    )}
+                    {selectedPackage!==null && (
+                      <button className="btn-book" onClick={handleProceed} style={{width:"100%",marginTop:15}}>
+                        {t("proceedPayment")} - INR {packages[selectedPackage].price.toLocaleString()}
+                      </button>
+                    )}
+                  </div>
+                </div>
+              )}
+
+              {showBooking && !isHorrorPlace && packages.length===0 && (
+                <div className="booking-form">
+                  <p style={{fontWeight:700}}>No travel package is currently available for this place.</p>
+                </div>
+              )}
+
+              {activeReceipt && (
+                <div className="receipt-container">
+                  <div className="receipt-header">
+                    <div className="receipt-success">PAYMENT SUCCESSFUL</div>
+                    <div className="receipt-title">BOOKING CONFIRMATION</div>
+                  </div>
+                  <div className="receipt-grid">
+                    <div className="receipt-item"><div className="receipt-label">Destination</div><div className="receipt-value">{activeReceipt.placeName}</div></div>
+                    <div className="receipt-item"><div className="receipt-label">Location</div><div className="receipt-value">{activeReceipt.placeCity}</div></div>
+                    <div className="receipt-item"><div className="receipt-label">Guest Name</div><div className="receipt-value">{activeReceipt.guestName}</div></div>
+                    <div className="receipt-item"><div className="receipt-label">Email</div><div className="receipt-value">{activeReceipt.guestEmail}</div></div>
+                    <div className="receipt-item"><div className="receipt-label">Package</div><div className="receipt-value">{activeReceipt.packageName}</div></div>
+                    <div className="receipt-item"><div className="receipt-label">Discount</div><div className="receipt-value">{Number(activeReceipt.discountPercent || 0)}%</div></div>
+                    <div className="receipt-item"><div className="receipt-label">Payment Method</div><div className="receipt-value">{activeReceipt.paymentMethod}</div></div>
+                    <div className="receipt-item"><div className="receipt-label">Transaction ID</div><div className="receipt-value">{activeReceipt.transactionId}</div></div>
+                    <div className="receipt-item"><div className="receipt-label">Points Earned</div><div className="receipt-value">{activeReceipt.pointsEarned || 0} ({activeReceipt.medal || "\uD83E\uDD49"} {activeReceipt.membership || "Bronze"})</div></div>
+                  </div>
+                  <div className="receipt-total">
+                    <span>TOTAL AMOUNT PAID</span>
+                    <span>INR {Number(activeReceipt.finalAmount || activeReceipt.amount || 0).toLocaleString()}</span>
+                  </div>
+                  <button className="btn-print" onClick={()=>window.print()}>Print Booking Receipt</button>
+                </div>
+              )}
+
+              <div className="reviews-section">
+                <h4 className="reviews-title">Guest Reviews ({reviews.length})</h4>
+                {reviews.length>0?reviews.map((r,i)=>(
+                  <div key={i} className="review-item">
+                    <div className="review-user">{r.user}</div>
+                    <div className="review-stars">{"★".repeat(r.rating)} ({r.rating}/5)</div>
+                    <div className="review-comment">"{r.comment}"</div>
+                  </div>
+                )):<p>No reviews yet. Be the first to review!</p>}
+                <div style={{background:isHorror?"rgba(255,20,147,0.1)":"#f0f0f0",padding:15,marginTop:15,borderRadius:10}}>
+                  <h6 style={{fontWeight:800,marginBottom:12,color:isHorror?"#ff1493":"#333"}}>Add Your Review</h6>
+                  <input type="text" className="form-control" placeholder="Your name" value={newReview.user} onChange={e=>setNewReview({...newReview,user:e.target.value})} style={{marginBottom:10}} />
+                  <select className="form-control" value={newReview.rating} onChange={e=>setNewReview({...newReview,rating:parseInt(e.target.value,10)})} style={{marginBottom:10}}>
+                    <option value="1">1 Star - Poor</option>
+                    <option value="2">2 Stars - Fair</option>
+                    <option value="3">3 Stars - Good</option>
+                    <option value="4">4 Stars - Very Good</option>
+                    <option value="5">5 Stars - Excellent</option>
+                  </select>
+                  <textarea className="form-control" placeholder="What was your experience?" value={newReview.comment} onChange={e=>setNewReview({...newReview,comment:e.target.value})} style={{marginBottom:10,height:80,resize:"none"}}></textarea>
+                  <button className="btn-book" onClick={handleAddReview} style={{width:"100%"}}>Submit Review</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      );
+    }
+
+    function AppV2() {
+      const [search,setSearch]=useState("");
+      const [selected,setSelected]=useState(null);
+      const [isHorror,setIsHorror]=useState(false);
+      const [selectedCity,setSelectedCity]=useState("All");
+      const [authOpen,setAuthOpen]=useState(false);
+      const [favoritesOpen,setFavoritesOpen]=useState(false);
+      const [bookedOpen,setBookedOpen]=useState(false);
+      const [spinResult,setSpinResult]=useState("");
+      const [lastSpinName,setLastSpinName]=useState("");
+      const [receiptData,setReceiptData]=useState(null);
+      const [language,setLanguage]=useState(() => localStorage.getItem(STORAGE_KEYS.language) || "en");
+      const [users,setUsers]=useState(() => {
+        try {
+          const stored = localStorage.getItem(STORAGE_KEYS.users);
+          return stored ? JSON.parse(stored).map(normalizeUser) : [];
+        } catch (e) {
+          return [];
+        }
+      });
+      const [currentUser,setCurrentUser]=useState(() => {
+        try {
+          const stored = localStorage.getItem(STORAGE_KEYS.currentUser);
+          return stored ? normalizeUser(JSON.parse(stored)) : null;
+        } catch (e) {
+          return null;
+        }
+      });
+
+      useEffect(() => {
+        localStorage.setItem(STORAGE_KEYS.users, JSON.stringify(users));
+      }, [users]);
+
+      useEffect(() => {
+        if (currentUser) localStorage.setItem(STORAGE_KEYS.currentUser, JSON.stringify(currentUser));
+        else localStorage.removeItem(STORAGE_KEYS.currentUser);
+      }, [currentUser]);
+
+      useEffect(() => {
+        localStorage.setItem(STORAGE_KEYS.language, language);
+      }, [language]);
+
+      useEffect(() => {
+        if (window.applyGoogleTranslateLanguage) {
+          window.applyGoogleTranslateLanguage(language);
+        }
+      }, [language, selectedCity, isHorror, selected, authOpen, favoritesOpen, bookedOpen, receiptData]);
+
+      useEffect(() => {
+        if (isHorror) document.body.classList.add("horror-mode");
+        else document.body.classList.remove("horror-mode");
+      }, [isHorror]);
+
+      const syncUser = (updatedUser) => {
+        const normalized = normalizeUser(updatedUser);
+        setCurrentUser(normalized);
+        setUsers(prev => {
+          const existing = prev.some(user => user.email.toLowerCase()===normalized.email.toLowerCase());
+          if (existing) {
+            return prev.map(user => user.email.toLowerCase()===normalized.email.toLowerCase() ? normalized : user);
+          }
+          return [...prev, normalized];
+        });
+      };
+
+      useEffect(() => {
+        const raw = localStorage.getItem(STORAGE_KEYS.paymentSuccess);
+        if (!raw) return;
+        localStorage.removeItem(STORAGE_KEYS.paymentSuccess);
+
+        let success;
+        try {
+          success = JSON.parse(raw);
+        } catch (e) {
+          return;
+        }
+
+        let enriched = { ...success };
+        if (currentUser && success.userEmail && success.userEmail.toLowerCase()===currentUser.email.toLowerCase()) {
+          const bookingPoints = Number(success.pointsEarned || 50);
+          const bookedId = success.placeId || `${success.placeName}::${success.placeCity}`;
+          const updated = {
+            ...currentUser,
+            points: (currentUser.points || 0) + bookingPoints,
+            bookedPlaces: Array.from(new Set([...(currentUser.bookedPlaces || []), success.placeName])),
+            bookedPlaceIds: Array.from(new Set([...(currentUser.bookedPlaceIds || []), bookedId]))
+          };
+          const tier = getTierInfo(updated.points);
+          enriched = { ...success, pointsEarned: bookingPoints, membership: tier.name, medal: tier.medal, totalPoints: updated.points };
+          syncUser(updated);
+          appendPointsHistory(updated.email, {
+            eventId: success.transactionId || `${success.placeName}-${Date.now()}`,
+            type: "booking",
+            placeName: success.placeName,
+            city: success.placeCity,
+            points: bookingPoints,
+            amount: Number(success.amount || 0),
+            note: `Booked ${success.packageName || "package"}`
+          });
+        }
+        setReceiptData(enriched);
+
+        const found = Object.values(PLACES).flat().find(p => p.name===enriched.placeName && p.city===enriched.placeCity);
+        if (found) {
+          setSelected(found);
+          setSelectedCity(found.city);
+          setIsHorror(found.category==="horror");
+        }
+      }, []);
+
+      const handleRegister = ({name, email, password}) => {
+        if (!name) return { ok:false, message:"Please enter your name." };
+        if (!isValidGmail(email)) return { ok:false, message:"Use a valid @gmail.com email." };
+        if (!/^(?=.*\d).{6,}$/.test(password)) return { ok:false, message:"Password must be minimum 6 characters and include one number." };
+        if (users.some(user => user.email.toLowerCase()===email.toLowerCase())) return { ok:false, message:"Account already exists. Please login." };
+
+        const newUser = normalizeUser({ name, email: email.toLowerCase(), password, points: 0, favorites: [], bookedPlaces: [], bookedPlaceIds: [] });
+        setUsers(prev => [...prev, newUser]);
+        setCurrentUser(newUser);
+        return { ok:true };
+      };
+
+      const handleLogin = ({email, password}) => {
+        if (!isValidGmail(email)) return { ok:false, message:"Use a valid @gmail.com email." };
+        const existing = users.find(user => user.email.toLowerCase()===email.toLowerCase());
+        if (!existing) return { ok:false, message:"Account not found. Please register first." };
+        if (existing.password !== password) return { ok:false, message:"Invalid email or password." };
+        setCurrentUser(normalizeUser(existing));
+        return { ok:true };
+      };
+
+      const handleLogout = () => {
+        setCurrentUser(null);
+        setFavoritesOpen(false);
+        setBookedOpen(false);
+      };
+
+      const handleReviewReward = (placeName) => {
+        if (!currentUser) return "Please login with @gmail.com account.";
+        let rewardMap = {};
+        try {
+          rewardMap = JSON.parse(localStorage.getItem(STORAGE_KEYS.reviewRewards) || "{}");
+        } catch (e) {
+          rewardMap = {};
+        }
+        const rewardKey = `${currentUser.email}::${placeName}`;
+        if (rewardMap[rewardKey]) return getT(language, "reviewNoPoints");
+        rewardMap[rewardKey] = true;
+        localStorage.setItem(STORAGE_KEYS.reviewRewards, JSON.stringify(rewardMap));
+
+        const updated = { ...currentUser, points: (currentUser.points || 0) + 10 };
+        syncUser(updated);
+        appendPointsHistory(updated.email, {
+          eventId: `review-${placeName}-${updated.email}`,
+          type: "review",
+          placeName,
+          points: 10,
+          note: `Review reward for ${placeName}`
+        });
+        return getT(language, "reviewAdded");
+      };
+
+      const handleStartPayment = (payload) => {
+        localStorage.setItem(STORAGE_KEYS.pendingBooking, JSON.stringify(payload));
+        window.location.href = "payment.html";
+      };
+
+      const handleToggleFavorite = (place) => {
+        if (!currentUser) {
+          setAuthOpen(true);
+          alert("Please login with @gmail.com account.");
+          return;
+        }
+        const placeKey = getPlaceId(place);
+        const favorites = Array.isArray(currentUser.favorites) ? currentUser.favorites : [];
+        const has = favorites.includes(placeKey);
+        const updated = {
+          ...currentUser,
+          favorites: has ? favorites.filter(id => id !== placeKey) : [...favorites, placeKey]
+        };
+        syncUser(updated);
+      };
+
+      const indianCities = ["Delhi","Agra","Jaipur","Mumbai","Hyderabad","Bangalore","Mysore","Kolkata","Varanasi"];
+      const horrorCities = Array.from(new Set(PLACES.horror.map(place=>place.city))).sort();
+      const cities = isHorror ? ["All", ...horrorCities] : ["All", ...indianCities];
+
+      const cityPlaces = (() => {
+        if (isHorror) {
+          if (!selectedCity || selectedCity==="All") return PLACES.horror;
+          return PLACES.horror.filter(place=>place.city===selectedCity);
+        }
+        if (!selectedCity || selectedCity==="All") {
+          return indianCities.flatMap(city => PLACES[city.toLowerCase()] || []);
+        }
+        return PLACES[selectedCity.toLowerCase()] || [];
+      })();
+
+      const filtered = cityPlaces.filter(place =>
+        place.name.toLowerCase().includes(search.toLowerCase()) ||
+        place.city.toLowerCase().includes(search.toLowerCase())
+      );
+
+      const spinCandidates = isHorror && selectedCity && selectedCity!=="All"
+        ? PLACES.horror.filter(place=>place.city===selectedCity)
+        : [];
+      const canSpin = spinCandidates.length > 0;
+      const spinHorrorPlace = () => {
+        if (!canSpin) {
+          alert(getT(language, "spinNeedCity"));
+          return;
+        }
+        const pool = spinCandidates.length > 1
+          ? spinCandidates.filter(item=>item.name!==lastSpinName)
+          : spinCandidates;
+        const finalPool = pool.length ? pool : spinCandidates;
+        const winner = finalPool[Math.floor(Math.random()*finalPool.length)];
+        setLastSpinName(winner.name);
+        setSpinResult(winner.name);
+        setSelected(winner);
+      };
+
+      const points = currentUser?.points || 0;
+      const tierInfo = getTierInfo(points);
+      const allPlacesFlat = Object.values(PLACES).flat();
+      const favoriteSet = new Set(currentUser?.favorites || []);
+      const bookedSet = new Set([...(currentUser?.bookedPlaceIds || []), ...(currentUser?.bookedPlaces || [])]);
+      const favoritePlaces = allPlacesFlat.filter(place => favoriteSet.has(getPlaceId(place)));
+      const bookedPlaces = allPlacesFlat.filter(place => bookedSet.has(getPlaceId(place)) || bookedSet.has(place.name));
+      const selectedIsFavorite = selected ? favoriteSet.has(getPlaceId(selected)) : false;
+
+      return (
+        <div style={{backgroundColor:isHorror?"#1a0000":"transparent"}}>
+          <HeaderV2
+            onSearch={setSearch}
+            onHorror={()=>{
+              setIsHorror(!isHorror);
+              setSelectedCity("All");
+              setSpinResult("");
+            }}
+            isHorror={isHorror}
+            language={language}
+            onLanguageChange={setLanguage}
+            currentUser={currentUser}
+            points={points}
+            tierInfo={tierInfo}
+            onAuthOpen={()=>setAuthOpen(true)}
+            onLogout={handleLogout}
+            onShowFavorites={()=>setFavoritesOpen(true)}
+            onShowBooked={()=>setBookedOpen(true)}
+            onOpenPoints={()=>window.location.href = "points.html"}
+          />
+
+          <HeroV2 isHorror={isHorror} language={language} />
+
+          <div className="container-main">
+            <CityFilterV2 onCitySelect={setSelectedCity} isHorror={isHorror} cities={cities} selectedCity={selectedCity} language={language} />
+
+            {isHorror && (
+              <div className="filter-section" style={{marginTop:0,marginBottom:25,paddingTop:20,paddingBottom:20}}>
+                <div style={{display:"flex",alignItems:"center",gap:12,justifyContent:"space-between",flexWrap:"wrap"}}>
+                  <button className="btn-book" onClick={spinHorrorPlace} disabled={!canSpin} style={{opacity:canSpin?1:0.55,cursor:canSpin?"pointer":"not-allowed"}}>
+                    {getT(language, "spinNow")}
+                  </button>
+                  <span style={{fontWeight:700,color:isHorror?"#ff1493":"#333"}}>
+                    {spinResult ? `Spin Result: ${spinResult}` : getT(language, "spinNeedCity")}
+                  </span>
+                </div>
+              </div>
+            )}
+
+            {filtered.length>0?(
+              <div className="grid-layout">
+                {filtered.map(place=>(
+                  <PlaceCardV2
+                    key={`${place.name}-${place.city}`}
+                    place={place}
+                    onSelect={setSelected}
+                    isBooked={bookedSet.has(getPlaceId(place)) || bookedSet.has(place.name)}
+                    tierInfo={tierInfo}
+                    language={language}
+                  />
+                ))}
+              </div>
+            ):(
+              <div className="no-results">No destinations found. Try a different search or city.</div>
+            )}
+          </div>
+
+          {selected && (
+            <DetailModalV2
+              place={selected}
+              onClose={()=>setSelected(null)}
+              isHorror={isHorror}
+              currentUser={currentUser}
+              onAuthRequired={()=>setAuthOpen(true)}
+              onStartPayment={handleStartPayment}
+              onReviewReward={handleReviewReward}
+              receiptData={receiptData}
+              language={language}
+              isFavorite={selectedIsFavorite}
+              onToggleFavorite={handleToggleFavorite}
+            />
+          )}
+
+          {favoritesOpen && (
+            <CollectionModalV2
+              title="My Favourites"
+              places={favoritePlaces}
+              onClose={()=>setFavoritesOpen(false)}
+              onSelect={setSelected}
+            />
+          )}
+
+          {bookedOpen && (
+            <CollectionModalV2
+              title="My Booked Places"
+              places={bookedPlaces}
+              onClose={()=>setBookedOpen(false)}
+              onSelect={setSelected}
+            />
+          )}
+
+          {authOpen && <AuthModalV2 onClose={()=>setAuthOpen(false)} onLogin={handleLogin} onRegister={handleRegister} />}
+
+          <div className="footer">
+            <p className="footer-text">© 2026 X-PLORA INDIA.</p>
+            <p className="footer-text">Your Ultimate Travel Companion | Experience | Travel Safe</p>
+            <p className="footer-text">All Rights Reserved by Medha.</p>
+            <p className="footer-text">Call: +91 7601057318 | Email: medharaog@gmail.com</p>
+          </div>
+        </div>
+      );
+    }
+
+    ReactDOM.createRoot(document.getElementById('root')).render(<AppV2 />);
+  </script>
+</body>
+</html>

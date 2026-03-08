@@ -1,0 +1,310 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Membership Points - X-Plore</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Poppins', 'Segoe UI', sans-serif;
+      background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+      min-height: 100vh;
+      color: #333;
+      padding: 20px;
+    }
+    .goog-te-banner-frame.skiptranslate { display: none !important; }
+    body { top: 0 !important; }
+    .wrap { max-width: 1100px; margin: 0 auto; }
+    .top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 18px;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .btn {
+      border: none;
+      border-radius: 24px;
+      padding: 10px 16px;
+      font-weight: 700;
+      cursor: pointer;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: #fff;
+    }
+    .card {
+      background: #fff;
+      border-radius: 16px;
+      box-shadow: 0 12px 35px rgba(0,0,0,0.12);
+      padding: 20px;
+      margin-bottom: 16px;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      border-radius: 18px;
+      padding: 6px 12px;
+      font-weight: 700;
+      margin-top: 8px;
+      background: #f0f3ff;
+    }
+    .medal-bronze { color: #8c6239; }
+    .medal-silver { color: #7f8c8d; }
+    .medal-gold { color: #b8860b; }
+    .medal-plat { color: #5c6bc0; }
+    .progress {
+      width: 100%;
+      height: 16px;
+      background: #edf1ff;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 10px;
+      border: 1px solid #d7dff7;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #cd7f32, #c0c0c0, #ffd700, #667eea);
+      transition: width 0.4s ease;
+    }
+    .segments {
+      margin-top: 10px;
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 8px;
+      font-size: 12px;
+      color: #555;
+    }
+    .history-list {
+      display: grid;
+      gap: 10px;
+      margin-top: 12px;
+    }
+    .history-item {
+      border: 1px solid #e2e8f7;
+      background: #fafbff;
+      border-radius: 10px;
+      padding: 10px 12px;
+      display: grid;
+      gap: 5px;
+      font-size: 14px;
+    }
+    .muted { color: #6d7485; font-size: 13px; }
+    .post-box {
+      display: grid;
+      gap: 10px;
+      margin-top: 12px;
+    }
+    textarea {
+      width: 100%;
+      min-height: 110px;
+      border-radius: 10px;
+      border: 2px solid #ddd;
+      padding: 10px;
+      font-family: inherit;
+      resize: vertical;
+    }
+    .post-list { margin-top: 10px; display: grid; gap: 8px; }
+    .post-item {
+      background: #f4f7ff;
+      border: 1px solid #d8e0fb;
+      border-radius: 10px;
+      padding: 10px;
+      font-size: 14px;
+    }
+    @media (max-width: 820px) {
+      .grid { grid-template-columns: 1fr; }
+      .segments { grid-template-columns: 1fr 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div id="google_translate_element_points" style="display:none;"></div>
+  <div class="wrap">
+    <div class="top">
+      <h1>Membership & Points</h1>
+      <button class="btn" id="backBtn">Back To Home</button>
+    </div>
+
+    <div class="grid">
+      <div class="card">
+        <h2 id="memberName">Member</h2>
+        <p class="muted" id="memberEmail"></p>
+        <div id="memberBadge" class="badge"></div>
+        <div class="progress">
+          <div id="progressFill" class="progress-fill"></div>
+        </div>
+        <div class="segments">
+          <span>&#x1F949; Bronze 0-99</span>
+          <span>&#x1F948; Silver 100-249</span>
+          <span>&#x1F947; Gold 250-499</span>
+          <span>&#x1F3C6; Platinum 500-599</span>
+          <span>&#x2728; Creator 600+</span>
+        </div>
+        <p id="discountInfo" style="margin-top:10px;font-weight:700;"></p>
+      </div>
+
+      <div class="card">
+        <h3>Points Breakdown</h3>
+        <p class="muted">Track where your points came from.</p>
+        <div id="summaryInfo" style="margin-top:10px;display:grid;gap:8px;"></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>Points History</h3>
+      <div id="historyList" class="history-list"></div>
+    </div>
+
+    <div class="card">
+      <h3>Add Post</h3>
+      <p class="muted">Unlocks at 600 points.</p>
+      <div id="postSection" class="post-box"></div>
+    </div>
+  </div>
+
+  <script>
+    const STORAGE_KEYS = {
+      currentUser: "xplore_current_user",
+      pointsHistory: "xplore_points_history",
+      userPosts: "xplore_user_posts",
+      language: "xplore_language"
+    };
+
+    function getTierInfo(points) {
+      if (points >= 500) return { name: "Platinum", medal: "\uD83C\uDFC6", css: "medal-plat" };
+      if (points >= 250) return { name: "Gold", medal: "\uD83E\uDD47", css: "medal-gold" };
+      if (points >= 100) return { name: "Silver", medal: "\uD83E\uDD48", css: "medal-silver" };
+      return { name: "Bronze", medal: "\uD83E\uDD49", css: "medal-bronze" };
+    }
+
+    function getDiscountPercent(points) {
+      if (points >= 2200) return 20;
+      if (points >= 1800) return 18;
+      if (points >= 1500) return 15;
+      if (points >= 1200) return 12;
+      if (points >= 1000) return 10;
+      if (points >= 800) return 8;
+      if (points >= 600) return 5;
+      return 0;
+    }
+
+    const currentUser = JSON.parse(localStorage.getItem(STORAGE_KEYS.currentUser) || "null");
+    if (!currentUser) {
+      alert("Please login first.");
+      window.location.href = "complete.html";
+    }
+
+    const points = Number(currentUser.points || 0);
+    const tier = getTierInfo(points);
+    const discount = getDiscountPercent(points);
+
+    document.getElementById("memberName").textContent = `${currentUser.name || "User"}`;
+    document.getElementById("memberEmail").textContent = currentUser.email || "";
+    document.getElementById("memberBadge").innerHTML = `<span class="${tier.css}">${tier.medal}</span> ${tier.name} | \uD83D\uDCB0 Points: ${points}`;
+    document.getElementById("progressFill").style.width = `${Math.min(100, (points / 600) * 100)}%`;
+    document.getElementById("discountInfo").textContent = discount > 0
+      ? `\uD83C\uDF89 Active Discount: ${discount}% on bookings`
+      : "Reach 600 points to unlock discount offers (5% to 20%).";
+
+    const historyMap = JSON.parse(localStorage.getItem(STORAGE_KEYS.pointsHistory) || "{}");
+    const history = Array.isArray(historyMap[(currentUser.email || "").toLowerCase()]) ? historyMap[(currentUser.email || "").toLowerCase()] : [];
+
+    const bookingsPoints = history.filter(item => item.type === "booking").reduce((sum, item) => sum + Number(item.points || 0), 0);
+    const reviewPoints = history.filter(item => item.type === "review").reduce((sum, item) => sum + Number(item.points || 0), 0);
+
+    document.getElementById("summaryInfo").innerHTML = `
+      <div>\uD83D\uDCE6 Booking Points: <strong>${bookingsPoints}</strong></div>
+      <div>\u270D\uFE0F Review Points: <strong>${reviewPoints}</strong></div>
+      <div>\uD83D\uDCB0 Total Points: <strong>${points}</strong></div>
+      <div>\uD83C\uDFF7\uFE0F Discount Slab: <strong>${discount}%</strong></div>
+    `;
+
+    const historyList = document.getElementById("historyList");
+    if (history.length === 0) {
+      historyList.innerHTML = `<p class="muted">No points history yet.</p>`;
+    } else {
+      historyList.innerHTML = history.map(item => {
+        const date = item.createdAt ? new Date(item.createdAt).toLocaleString() : "-";
+        return `
+          <div class="history-item">
+            <div><strong>${item.type === "booking" ? "\uD83D\uDCE6 Booking" : "\u270D\uFE0F Review"}</strong> | +${Number(item.points || 0)} points</div>
+            <div>${item.placeName || ""} ${item.city ? `(${item.city})` : ""}</div>
+            <div class="muted">${item.note || ""}</div>
+            <div class="muted">${date}</div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    const postSection = document.getElementById("postSection");
+    const postsMap = JSON.parse(localStorage.getItem(STORAGE_KEYS.userPosts) || "{}");
+    const userKey = (currentUser.email || "").toLowerCase();
+    const posts = Array.isArray(postsMap[userKey]) ? postsMap[userKey] : [];
+
+    function renderPosts() {
+      postSection.innerHTML = "";
+      if (points < 600) {
+        postSection.innerHTML = `<p class="muted">\uD83D\uDD12 Add Post unlocks at 600 points. Current: ${points}</p>`;
+        return;
+      }
+
+      const textarea = document.createElement("textarea");
+      textarea.id = "postText";
+      textarea.placeholder = "Write your travel post...";
+      const addBtn = document.createElement("button");
+      addBtn.className = "btn";
+      addBtn.textContent = "Add Post";
+      addBtn.onclick = () => {
+        const text = textarea.value.trim();
+        if (!text) return;
+        const updated = [{ id: Date.now(), text, createdAt: new Date().toISOString() }, ...posts];
+        postsMap[userKey] = updated;
+        localStorage.setItem(STORAGE_KEYS.userPosts, JSON.stringify(postsMap));
+        location.reload();
+      };
+      postSection.appendChild(textarea);
+      postSection.appendChild(addBtn);
+
+      const list = document.createElement("div");
+      list.className = "post-list";
+      list.innerHTML = posts.length
+        ? posts.map(post => `<div class="post-item">${post.text}<div class="muted" style="margin-top:6px;">${new Date(post.createdAt).toLocaleString()}</div></div>`).join("")
+        : `<p class="muted">No posts yet.</p>`;
+      postSection.appendChild(list);
+    }
+    renderPosts();
+
+    document.getElementById("backBtn").addEventListener("click", () => {
+      window.location.href = "complete.html";
+    });
+
+    window.googleTranslateElementInit = function () {
+      new google.translate.TranslateElement(
+        {
+          pageLanguage: "en",
+          autoDisplay: false,
+          includedLanguages: "en,hi,bn,te,mr,ta,gu,kn,ml,pa"
+        },
+        "google_translate_element_points"
+      );
+      const lang = localStorage.getItem(STORAGE_KEYS.language) || "en";
+      setTimeout(() => {
+        const combo = document.querySelector(".goog-te-combo");
+        if (combo) {
+          combo.value = lang === "en" ? "" : lang;
+          combo.dispatchEvent(new Event("change"));
+        }
+      }, 700);
+    };
+  </script>
+  <script src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
+</body>
+</html>
